@@ -1,5 +1,0 @@
-# Served dynamically from server/routes/robots.txt.ts (Disallow: / until
-# NUXT_PUBLIC_SITE_LIVE=true). This file is a fallback for static-only previews.
-
-User-agent: *
-Disallow:

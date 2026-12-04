@@ -7,9 +7,9 @@ export default defineEventHandler((event) => {
   setHeader(event, "Content-Type", "text/plain; charset=utf-8");
 
   if (!siteLive) {
-    setHeader(event, "X-Robots-Tag", "noindex, nofollow, noarchive");
+    setHeader(event, "X-Robots-Tag", "noindex, nofollow");
     return ["User-agent: *", "Disallow: /", ""].join("\n");
   }
 
-  return ["User-agent: *", "Disallow:", ""].join("\n");
+  return ["User-agent: *", "Allow: /", ""].join("\n");
 });

@@ -4,9 +4,7 @@ export default defineNuxtPlugin(() => {
   const { siteLive } = useSiteLive();
 
   useHead(() => {
-    const robots = siteLive.value
-      ? "index, follow"
-      : "noindex, nofollow, noarchive";
+    const robots = siteLive.value ? "index, follow" : "noindex, nofollow";
 
     return {
       meta: [

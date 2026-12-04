@@ -7,5 +7,5 @@ export default defineEventHandler((event) => {
     return;
   }
 
-  setHeader(event, "X-Robots-Tag", "noindex, nofollow, noarchive");
+  setHeader(event, "X-Robots-Tag", "noindex, nofollow");
 });

@@ -1,7 +1,4 @@
-# Nuxt on Netlify (zero-config preset). Customize [site] slug per client repo.
-#
-# Launch toggle: set NUXT_PUBLIC_SITE_LIVE=true in production when the site is ready
-# for search engines and analytics. Leave unset (or false) while building or previewing.
+# Nuxt on Netlify. A client launch changes NUXT_PUBLIC_SITE_LIVE to "true" and rebuilds.
 
 [build]
   command = "pnpm run build"
