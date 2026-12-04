@@ -1,10 +1,11 @@
+import { robotsDirective } from "~/constants/seo";
 import { useSiteLive } from "~/composables/useSiteLive";
 
 export default defineNuxtPlugin(() => {
   const { siteLive } = useSiteLive();
 
   useHead(() => {
-    const robots = siteLive.value ? "index, follow" : "noindex, nofollow";
+    const robots = robotsDirective(siteLive.value);
 
     return {
       meta: [
