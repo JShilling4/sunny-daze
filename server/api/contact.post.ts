@@ -1,22 +1,20 @@
 import { Resend } from "resend";
+import { companyName, companySiteUrl } from "~/constants/company";
 import {
-  getClientIp,
-  hasSpamContent,
-  isFormTimestampStale,
+  isContactRateLimited,
+  isFormTimingValid,
   isHoneypotTriggered,
-  isRateLimited,
-  isSubmissionTooFast,
-  isSuspiciousUserAgent,
-  isValidEmail,
-} from "../utils/contact-antispam";
+} from "../utils/contact-spam-guard";
+import { grantThankYouAccess } from "../utils/thank-you-access";
 
 interface ContactBody {
   name?: string;
   email?: string;
   phone?: string;
+  city?: string;
   message?: string;
-  website?: string;
-  formLoadedAt?: number;
+  loadedAt?: number;
+  honeypot?: Record<string, string>;
 }
 
 /** Collects recipients from NUXT_CONTACT_EMAIL (may be comma-separated) and optional second address. */
@@ -37,7 +35,7 @@ function resolveRecipients(config: {
     }
   }
   const unique = [...new Set(parts)];
-  return unique.length > 0 ? unique : ["[]"];
+  return unique;
 }
 
 function escapeHtml(str: string): string {
@@ -53,6 +51,7 @@ function buildEmailHtml(data: {
   name: string;
   email: string;
   phone: string;
+  city: string;
   message: string;
 }): string {
   const e = escapeHtml;
@@ -68,9 +67,9 @@ function buildEmailHtml(data: {
   <head><meta charset="utf-8" /><title>Contact Form</title></head>
   <body style="font-family:Arial,sans-serif;color:#222;background:#f9f9f9;margin:0;padding:24px">
     <div style="max-width:580px;margin:0 auto;background:#fff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.08)">
-      <div style="background:#1a3a6b;padding:20px 24px">
+      <div style="background:#000;padding:20px 24px">
         <h2 style="margin:0;color:#fff;font-size:18px">New Contact Form Submission</h2>
-        <p style="margin:4px 0 0;color:#a8c4e8;font-size:13px">[] — [].com</p>
+        <p style="margin:4px 0 0;color:#a8c4e8;font-size:13px">${e(companyName)} — ${e(companySiteUrl.replace("https://", ""))}</p>
       </div>
       <div style="padding:24px">
         <table style="border-collapse:collapse;width:100%;font-size:15px">
@@ -84,6 +83,10 @@ function buildEmailHtml(data: {
           </tr>
           ${phoneRow}
           <tr>
+            <td style="padding:10px 14px;background:#f5f5f5;font-weight:600;vertical-align:top">City</td>
+            <td style="padding:10px 14px">${e(data.city)}</td>
+          </tr>
+          <tr>
             <td style="padding:10px 14px;background:#f5f5f5;font-weight:600;vertical-align:top">Message</td>
             <td style="padding:10px 14px;white-space:pre-wrap;line-height:1.5">${e(data.message)}</td>
           </tr>
@@ -94,50 +97,35 @@ function buildEmailHtml(data: {
 </html>`;
 }
 
-/** Silent success so bots cannot distinguish blocked submissions from real ones. */
-function fakeSuccess() {
-  return { success: true };
-}
-
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
   const body = await readBody<ContactBody>(event);
-  const userAgent = getRequestHeader(event, "user-agent");
 
-  if (
-    isHoneypotTriggered(body.website) ||
-    isSubmissionTooFast(body.formLoadedAt) ||
-    isFormTimestampStale(body.formLoadedAt) ||
-    isSuspiciousUserAgent(userAgent) ||
-    hasSpamContent(body.name ?? "", body.email ?? "", body.message ?? "")
-  ) {
-    return fakeSuccess();
+  // Honeypot or bad timing — silently succeed so bots think it worked
+  if (isHoneypotTriggered(body.honeypot) || !isFormTimingValid(body.loadedAt)) {
+    grantThankYouAccess(event);
+    return { success: true };
   }
 
-  const clientIp = getClientIp(event);
-  if (isRateLimited(clientIp)) {
+  const ip = getRequestIP(event, { xForwardedFor: true }) ?? "unknown";
+  if (isContactRateLimited(ip)) {
     throw createError({
       statusCode: 429,
-      statusMessage: "Too many submissions. Please try again later.",
+      statusMessage:
+        "Too many messages sent recently. Please wait and try again.",
     });
   }
 
   const name = body.name?.trim() ?? "";
   const email = body.email?.trim() ?? "";
   const phone = body.phone?.trim() ?? "";
+  const city = body.city?.trim() ?? "";
   const message = body.message?.trim() ?? "";
 
-  if (!name || !email || !message) {
+  if (!name || !email || !city || !message) {
     throw createError({
       statusCode: 400,
       statusMessage: "Missing required fields.",
-    });
-  }
-
-  if (!isValidEmail(email)) {
-    throw createError({
-      statusCode: 400,
-      statusMessage: "Please enter a valid email address.",
     });
   }
 
@@ -148,21 +136,33 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const resend = new Resend(config.resendApiKey);
-
   const to = resolveRecipients({
     contactEmail: config.contactEmail,
     contactEmail2: config.contactEmail2,
   });
+
+  if (to.length === 0) {
+    console.error("[contact] No NUXT_CONTACT_EMAIL configured.");
+    throw createError({
+      statusCode: 500,
+      statusMessage: "Email service is not configured.",
+    });
+  }
+
+  const resend = new Resend(config.resendApiKey);
+
   const fromAddress =
-    config.fromEmail || "[] <onboarding@resend.dev>";
+    config.fromEmail ||
+    (companyName
+      ? `${companyName} <onboarding@resend.dev>`
+      : "Site <onboarding@resend.dev>");
 
   const { error } = await resend.emails.send({
     from: fromAddress,
     to,
     replyTo: email,
     subject: `Contact form: message from ${name}`,
-    html: buildEmailHtml({ name, email, phone, message }),
+    html: buildEmailHtml({ name, email, phone, city, message }),
   });
 
   if (error) {
@@ -173,5 +173,6 @@ export default defineEventHandler(async (event) => {
     });
   }
 
+  grantThankYouAccess(event);
   return { success: true };
 });

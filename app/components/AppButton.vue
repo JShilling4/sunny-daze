@@ -7,7 +7,8 @@ export type AppButtonVariant =
   | "tertiary"
   | "outline-white"
   | "outline-secondary"
-  | "white";
+  | "white"
+  | "gold";
 
 const props = withDefaults(
   defineProps<{
@@ -35,13 +36,25 @@ const rootClass = computed(() => [
     "app-button--raised": props.raised,
   },
 ]);
+
+const isExternalLink = computed(
+  () =>
+    props.href !== undefined &&
+    (props.href.startsWith("http://") || props.href.startsWith("https://")),
+);
 </script>
 
 <template>
   <RouterLink v-if="to !== undefined" :to="to" :class="rootClass">
     <slot />
   </RouterLink>
-  <a v-else-if="href !== undefined" :href="href" :class="rootClass">
+  <a
+    v-else-if="href !== undefined"
+    :href="href"
+    :class="rootClass"
+    :target="isExternalLink ? '_blank' : undefined"
+    :rel="isExternalLink ? 'noopener noreferrer' : undefined"
+  >
     <slot />
   </a>
   <button
@@ -59,14 +72,13 @@ const rootClass = computed(() => [
   display: inline-block;
   padding: 1rem 3.5rem;
   outline: none;
-  border-radius: 2rem;
+  border-radius: var(--button-border-radius);
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 1px;
+  letter-spacing: 0.01em;
   font-size: 16px;
   cursor: pointer;
   transform: translateY(0);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  box-shadow: none;
   text-decoration: none;
   text-align: center;
   transition:
@@ -86,7 +98,7 @@ const rootClass = computed(() => [
     opacity: 0.65;
     cursor: not-allowed;
     transform: none;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    box-shadow: none;
   }
 }
 
@@ -97,9 +109,7 @@ const rootClass = computed(() => [
 }
 
 .app-button--raised {
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.12),
-    0 0.5rem 0.75rem rgba(0, 0, 0, 0.5);
+  box-shadow: none;
 
   &:hover:not(:disabled),
   &:focus-visible:not(:disabled) {
@@ -109,9 +119,7 @@ const rootClass = computed(() => [
   }
 
   &:disabled {
-    box-shadow:
-      0 2px 8px rgba(0, 0, 0, 0.12),
-      0 0.5rem 0.75rem rgba(0, 0, 0, 0.5);
+    box-shadow: none;
   }
 }
 
@@ -137,7 +145,6 @@ const rootClass = computed(() => [
   background-color: transparent;
   color: #fff;
   border: 2px solid #fff;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
 
   &:hover:not(:disabled),
   &:focus-visible:not(:disabled) {
@@ -150,7 +157,6 @@ const rootClass = computed(() => [
   background-color: transparent;
   color: var(--secondary-bg-color);
   border: 2px solid var(--secondary-bg-color);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 
   &:hover:not(:disabled),
   &:focus-visible:not(:disabled) {
@@ -167,6 +173,21 @@ const rootClass = computed(() => [
   background-color: #fff;
   color: var(--secondary-bg-color);
   border: 2px solid var(--secondary-bg-color);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+
+.app-button--gold {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  background: var(--cta-gold-bg);
+  color: var(--cta-gold-text);
+  border: 2px solid var(--cta-gold-border);
+
+  &:hover:not(:disabled),
+  &:focus-visible:not(:disabled) {
+    background: var(--cta-gold-bg-hover);
+    border-color: var(--cta-gold-bg);
+  }
 }
 </style>

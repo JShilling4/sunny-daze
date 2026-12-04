@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { companyName } from "~/constants/company";
+
 const showMenu = ref(true);
 const windowWidth = ref(0);
 
@@ -65,78 +67,82 @@ function closeMenu(): void {
 </script>
 
 <template>
-  <AppContainer>
-    <header class="header">
-      <RouterLink class="brand" to="/">
-        <img
-          src="~/assets/images/brand-logo.png"
-          alt="Brand Logo"
-          width="254"
-          height="133"
-          fetchpriority="high"
+  <header class="header">
+    <AppContainer>
+      <div class="header-bar">
+        <RouterLink class="brand" to="/">
+          <img
+            class="brand__logo"
+            src="/images/logo-trim.webp"
+            :alt="companyName"
+            width="698"
+            height="382"
+          />
+        </RouterLink>
+        <button
+          class="menu-toggle"
+          :class="{ 'menu-toggle--open': showMenu }"
+          type="button"
+          :aria-label="
+            showMenu ? 'Close navigation menu' : 'Open navigation menu'
+          "
+          :aria-expanded="showMenu ? 'true' : 'false'"
+          aria-controls="main-nav"
+          @click="toggleMenu"
+        >
+          <span class="menu-toggle-bars" aria-hidden="true">
+            <span class="menu-toggle-bar menu-toggle-bar--top"></span>
+            <span class="menu-toggle-bar menu-toggle-bar--middle"></span>
+            <span class="menu-toggle-bar menu-toggle-bar--bottom"></span>
+          </span>
+        </button>
+        <div
+          class="nav-backdrop"
+          :class="{ 'nav-backdrop--open': showMenu }"
+          aria-hidden="true"
+          @click="closeMenu"
         />
-      </RouterLink>
-      <button
-        class="menu-toggle"
-        :class="{ 'menu-toggle--open': showMenu }"
-        type="button"
-        :aria-label="
-          showMenu ? 'Close navigation menu' : 'Open navigation menu'
-        "
-        :aria-expanded="showMenu ? 'true' : 'false'"
-        aria-controls="main-nav"
-        @click="toggleMenu"
-      >
-        <span class="menu-toggle-bars" aria-hidden="true">
-          <span class="menu-toggle-bar menu-toggle-bar--top"></span>
-          <span class="menu-toggle-bar menu-toggle-bar--middle"></span>
-          <span class="menu-toggle-bar menu-toggle-bar--bottom"></span>
-        </span>
-      </button>
-      <div
-        class="nav-backdrop"
-        :class="{ 'nav-backdrop--open': showMenu }"
-        aria-hidden="true"
-        @click="closeMenu"
-      />
-      <nav id="main-nav" class="nav" :class="{ open: showMenu }">
-        <MainHeaderNav />
-      </nav>
-    </header>
-  </AppContainer>
+        <nav id="main-nav" class="nav" :class="{ open: showMenu }">
+          <MainHeaderNav />
+        </nav>
+      </div>
+    </AppContainer>
+  </header>
 </template>
 
 <style lang="scss" scoped>
 @use "~/styles/responsive" as r;
 
 .header {
-  background-color: #fff;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 0;
+  background-color: #000;
   position: relative;
   z-index: 1002;
 }
 
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.35rem 0;
+}
+
 .brand {
   flex-shrink: 0;
+  text-decoration: none;
+  line-height: 0;
+}
 
-  img {
-    width: auto;
-    height: auto;
-    height: 30px;
-    vertical-align: middle;
+.brand__logo {
+  display: block;
+  height: 4.5rem;
+  width: auto;
 
-    @include r.up(md) {
-      height: 50px;
-    }
-    @include r.up(xl) {
-      height: 50px;
-    }
-    @include r.up(xxl) {
-      height: 50px;
-    }
+  @include r.up(md) {
+    height: 5.25rem;
+  }
+
+  @include r.up(xl) {
+    height: 7rem;
   }
 }
 
@@ -147,7 +153,7 @@ function closeMenu(): void {
   border-radius: 10px;
   display: inline-flex;
   align-items: center;
-  align-self: flex-start;
+  align-self: center;
   justify-content: center;
   width: 44px;
   height: 44px;
@@ -171,12 +177,13 @@ function closeMenu(): void {
     left: 0;
     width: 100%;
     height: 3px;
-    background: var(--secondary-bg-color);
+    background: #fff;
     border-radius: 999px;
     display: block;
     transition:
       transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
       opacity 0.25s ease,
+      background-color 0.25s ease,
       top 0.3s cubic-bezier(0.4, 0, 0.2, 1),
       bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   }
@@ -195,6 +202,10 @@ function closeMenu(): void {
   }
 
   &.menu-toggle--open {
+    .menu-toggle-bar {
+      background: #141414;
+    }
+
     .menu-toggle-bar--top {
       top: 50%;
       transform: translateY(-50%) rotate(45deg);
@@ -220,7 +231,7 @@ function closeMenu(): void {
     display: block;
     position: fixed;
     inset: 0;
-    background: rgba(27, 37, 71, 0.45);
+    background: rgba(0, 0, 0, 0.45);
     z-index: 1000;
     opacity: 0;
     visibility: hidden;

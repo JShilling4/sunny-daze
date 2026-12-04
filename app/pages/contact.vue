@@ -1,48 +1,70 @@
 <script setup lang="ts">
-import { companyEmail } from "~/constants/company";
+import { companyName, servicePhones } from "~/constants/company";
+import {
+  absoluteUrl,
+  buildBreadcrumbSchema,
+  jsonLdScript,
+} from "~/utils/structured-data";
+import {
+  createHoneypotFields,
+  type HoneypotField,
+} from "~/utils/contact-honeypot";
+
+const firstServicePhone = servicePhones[0]!;
+
+const pagePath = "/contact";
+const pageUrl = absoluteUrl(pagePath);
+
+const breadcrumbItems = [
+  { label: "Home", to: "/" },
+  { label: "Contact", to: pagePath },
+];
+
+const pageTitle = `Contact Us | ${companyName}`;
+const metaDescription =
+  "Send a message to Edward Home Repair in Columbus, Ohio about moisture, waterproofing, or foundation issues.";
 
 useHead({
-  title: "Contact Us | []",
+  title: pageTitle,
   meta: [
-    {
-      name: "description",
-      content:
-        "Get in touch with []. Request a free quote, ask a question, or []",
-    },
-    { property: "og:title", content: "Contact Us | Shilling Digital" },
-    {
-      property: "og:description",
-      content:
-        "Get in touch with []. Request a free quote, ask a question, or []",
-    },
-    { property: "og:url", content: "https://[].com/contact" },
+    { name: "description", content: metaDescription },
+    { property: "og:title", content: pageTitle },
+    { property: "og:description", content: metaDescription },
+    { property: "og:url", content: pageUrl },
   ],
-  link: [{ rel: "canonical", href: "https://[].com/contact" }],
+  link: [{ rel: "canonical", href: pageUrl }],
+  script: [
+    {
+      type: "application/ld+json",
+      innerHTML: jsonLdScript(buildBreadcrumbSchema(breadcrumbItems)),
+    },
+  ],
 });
 
 const form = reactive({
   name: "",
   phone: "",
   email: "",
+  city: "",
   message: "",
-  website: "",
-});
-
-const formLoadedAt = ref(0);
-
-onMounted(() => {
-  formLoadedAt.value = Date.now();
 });
 
 const errors = reactive({
   name: "",
   email: "",
+  city: "",
   message: "",
 });
 
+const honeypotFields = ref<HoneypotField[]>([]);
+const formLoadedAt = ref(0);
 const submitting = ref(false);
-const submitSuccess = ref(false);
 const submitError = ref("");
+
+onMounted(() => {
+  honeypotFields.value = createHoneypotFields();
+  formLoadedAt.value = Date.now();
+});
 
 function validateEmail(email: string) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -51,13 +73,19 @@ function validateEmail(email: string) {
 function clearFieldErrors() {
   errors.name = "";
   errors.email = "";
+  errors.city = "";
   errors.message = "";
+}
+
+function buildHoneypotPayload() {
+  return Object.fromEntries(
+    honeypotFields.value.map((field) => [field.name, field.value]),
+  );
 }
 
 async function onSubmit() {
   clearFieldErrors();
   submitError.value = "";
-  submitSuccess.value = false;
 
   let ok = true;
   if (!form.name.trim()) {
@@ -69,6 +97,10 @@ async function onSubmit() {
     ok = false;
   } else if (!validateEmail(form.email)) {
     errors.email = "Please enter a valid email address.";
+    ok = false;
+  }
+  if (!form.city.trim()) {
+    errors.city = "Please enter your city.";
     ok = false;
   }
   if (!form.message.trim()) {
@@ -84,27 +116,33 @@ async function onSubmit() {
   try {
     await $fetch("/api/contact", {
       method: "POST",
+      credentials: "same-origin",
       body: {
         name: form.name.trim(),
         phone: form.phone.trim(),
         email: form.email.trim(),
+        city: form.city.trim(),
         message: form.message.trim(),
-        website: form.website,
-        formLoadedAt: formLoadedAt.value,
+        loadedAt: formLoadedAt.value,
+        honeypot: buildHoneypotPayload(),
       },
     });
 
-    submitSuccess.value = true;
-    form.name = "";
-    form.phone = "";
-    form.email = "";
-    form.message = "";
-    form.website = "";
-    formLoadedAt.value = Date.now();
-  } catch {
-    submitError.value =
-      "Something went wrong. Please try again or email us directly.";
-  } finally {
+    // Full document load so Tag Manager records a page view on /thank-you.
+    window.location.assign("/thank-you");
+  } catch (error: unknown) {
+    const fetchError = error as {
+      statusCode?: number;
+      data?: { statusMessage?: string };
+    };
+    if (fetchError.statusCode === 429) {
+      submitError.value =
+        fetchError.data?.statusMessage ??
+        "Too many messages sent recently. Please wait and try again.";
+    } else {
+      submitError.value =
+        "Something went wrong. Please try again or call us.";
+    }
     submitting.value = false;
   }
 }
@@ -113,59 +151,83 @@ async function onSubmit() {
 <template>
   <div>
     <SubpageHero
-      heading="Let's Talk About Your Business"
-      subtitle="Fill out the form and we'll get back to you within one business day — no pressure, no obligation."
-      eyebrow="Contact Us"
+      heading="Contact Us"
+      eyebrow="Get In Touch"
+      :breadcrumbs="breadcrumbItems"
     />
     <section class="contact-main" aria-labelledby="contact-heading">
       <AppContainer>
         <div class="layout">
           <div class="intro">
-            <h2 id="contact-heading" class="section-title">Get in Touch</h2>
+            <h2 id="contact-heading" class="section-title">
+              Send a Message
+            </h2>
             <p class="copy">
-              Whether you're ready to start a project or just exploring your
-              options, we're happy to chat. Tell us about your business and what
-              you're looking to achieve — we'll be honest about what will work.
+              Worried about moisture, musty odors, sagging floors, or mold
+              underneath your home? Tell us what you are seeing and where you
+              are located—we will follow up to help you plan the right fix, with
+              no pressure and no obligation.
             </p>
+            <div class="schedule-promo">
+              <p class="schedule-promo__text">
+                Want someone at the house? Pick a time for a free inspection.
+              </p>
+              <AppButton to="/free-estimate" variant="gold" raised>
+                Schedule a Free Inspection
+              </AppButton>
+            </div>
 
             <div class="contact-info" aria-label="Contact information">
-              <a :href="`mailto:${companyEmail}`" class="contact-info__item">
+              <a :href="firstServicePhone.tel" class="contact-info__item">
                 <div class="contact-info__icon-wrap">
                   <AppIcon
-                    name="envelope"
+                    name="phone"
                     class="contact-info__icon"
                     aria-hidden="true"
                   />
                 </div>
                 <div>
-                  <span class="contact-info__label">Email Us</span>
-                  <span class="contact-info__value">{{ companyEmail }}</span>
+                  <span class="contact-info__label">Call us</span>
+                  <span class="contact-info__value">{{
+                    firstServicePhone.display
+                  }}</span>
                 </div>
               </a>
             </div>
 
             <div class="contact-promise">
-              <h3 class="contact-promise__title">What Happens Next?</h3>
+              <h3 class="contact-promise__title">What happens next</h3>
               <ol class="contact-promise__list">
-                <li>We'll review your message within one business day</li>
-                <li>We'll schedule a free 30-minute consultation call</li>
-                <li>You'll receive a custom proposal at no obligation</li>
+                <li>Our team reviews your request promptly</li>
+                <li>
+                  We schedule a free inspection at a time that works for you
+                </li>
+                <li>
+                  You get a clear plan and estimate before any work begins
+                </li>
               </ol>
             </div>
           </div>
 
           <form class="form" novalidate @submit.prevent="onSubmit">
-            <p class="hp-field" aria-hidden="true">
-              <label for="contact-website">Website</label>
-              <input
-                id="contact-website"
-                v-model="form.website"
-                type="text"
-                name="website"
-                tabindex="-1"
-                autocomplete="off"
-              />
-            </p>
+            <div
+              v-for="field in honeypotFields"
+              :key="field.name"
+              class="hp-field"
+              aria-hidden="true"
+            >
+              <label :for="field.name">
+                {{ field.label }}
+                <input
+                  :id="field.name"
+                  v-model="field.value"
+                  type="text"
+                  :name="field.name"
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </label>
+            </div>
             <div class="field">
               <label for="contact-name">Name <span class="req">*</span></label>
               <input
@@ -224,6 +286,28 @@ async function onSubmit() {
             </div>
 
             <div class="field">
+              <label for="contact-city">City <span class="req">*</span></label>
+              <input
+                id="contact-city"
+                v-model="form.city"
+                type="text"
+                name="city"
+                autocomplete="address-level2"
+                required
+                :aria-invalid="Boolean(errors.city)"
+                :aria-describedby="errors.city ? 'err-city' : undefined"
+              />
+              <p
+                v-if="errors.city"
+                id="err-city"
+                class="field-error"
+                role="alert"
+              >
+                {{ errors.city }}
+              </p>
+            </div>
+
+            <div class="field">
               <label for="contact-message"
                 >Message <span class="req">*</span></label
               >
@@ -233,6 +317,7 @@ async function onSubmit() {
                 name="message"
                 rows="6"
                 required
+                placeholder="E.g. damp crawl space, musty smell, sagging floor—anything that helps us prepare."
                 :aria-invalid="Boolean(errors.message)"
                 :aria-describedby="errors.message ? 'err-message' : undefined"
               />
@@ -246,20 +331,18 @@ async function onSubmit() {
               </p>
             </div>
 
-            <p v-if="submitSuccess" class="form-success" role="status">
-              Thanks — your message was sent. We will get back to you soon.
-            </p>
             <p v-if="submitError" class="field-error form-banner" role="alert">
               {{ submitError }}
             </p>
 
             <AppButton
               type="submit"
-              variant="secondary"
+              variant="gold"
+              raised
               class="submit-btn"
               :disabled="submitting"
             >
-              {{ submitting ? "Sending…" : "Submit" }}
+              {{ submitting ? "Sending…" : "Send Message" }}
             </AppButton>
           </form>
         </div>
@@ -272,9 +355,10 @@ async function onSubmit() {
 @use "~/styles/responsive" as r;
 
 .contact-main {
-  padding: 4rem 0 5rem;
-  background-color: var(--primary-bg-color);
-  color: #fff;
+  padding: 6rem 0 5rem;
+  background-color: #fff;
+  color: var(--secondary-bg-color);
+  border-top: 1px solid #e8e4dc;
 }
 
 .layout {
@@ -296,16 +380,28 @@ async function onSubmit() {
 
 .section-title {
   font-size: 1.75rem;
-  font-weight: 800;
+  font-weight: 700;
   margin: 0 0 1rem;
-  color: #fff;
+  color: var(--secondary-bg-color);
 }
 
 .copy {
   margin: 0 0 2rem;
   font-size: 0.975rem;
   line-height: 1.75;
-  color: rgba(255, 255, 255, 0.72);
+  color: #444;
+  max-width: 34rem;
+}
+
+.schedule-promo {
+  margin: 0 0 2rem;
+}
+
+.schedule-promo__text {
+  margin: 0 0 1rem;
+  font-size: 0.975rem;
+  line-height: 1.75;
+  color: #444;
   max-width: 34rem;
 }
 
@@ -322,18 +418,20 @@ async function onSubmit() {
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.25rem;
-  background: var(--base-dark-bg-color);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--base-light-bg-color);
+  border: 1px solid #e8e4dc;
   border-radius: 12px;
   text-decoration: none;
-  color: #fff;
+  color: var(--secondary-bg-color);
   transition:
     border-color 0.2s,
-    background 0.2s;
+    background 0.2s,
+    box-shadow 0.2s;
 
   &:hover {
-    border-color: var(--secondary-bg-color);
-    background: rgba(0, 178, 215, 0.06);
+    border-color: var(--brand-gold-ink);
+    background: #fff;
+    box-shadow: 0 2px 12px rgba(20, 20, 20, 0.08);
   }
 
   div {
@@ -352,8 +450,8 @@ async function onSubmit() {
   border-radius: 10px;
   background: linear-gradient(
     135deg,
-    rgba(0, 178, 215, 0.2),
-    rgba(89, 235, 226, 0.1)
+    var(--tertiary-bg-faded),
+    rgba(222, 182, 51, 0.12)
   );
   flex-shrink: 0;
 }
@@ -361,7 +459,7 @@ async function onSubmit() {
 .contact-info__icon {
   width: 1rem;
   height: 1rem;
-  color: var(--secondary-bg-color);
+  color: var(--brand-gold-ink);
 }
 
 .contact-info__label {
@@ -369,19 +467,19 @@ async function onSubmit() {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--secondary-bg-color);
+  color: var(--brand-gold-ink);
 }
 
 .contact-info__value {
   font-size: 0.925rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--secondary-bg-color);
 }
 
 /* What happens next */
 .contact-promise {
-  background: var(--base-dark-bg-color);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--base-light-bg-color);
+  border: 1px solid #e8e4dc;
   border-radius: 16px;
   padding: 1.5rem;
 }
@@ -405,7 +503,7 @@ async function onSubmit() {
   li {
     font-size: 0.875rem;
     line-height: 1.6;
-    color: rgba(255, 255, 255, 0.72);
+    color: #333;
   }
 }
 
@@ -427,10 +525,11 @@ async function onSubmit() {
   position: relative;
   flex: 1;
   min-width: 0;
-  background: var(--base-dark-bg-color);
-  border: 1px solid rgba(255, 255, 255, 0.07);
+  background: var(--secondary-bg-color);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 20px;
   padding: 2rem;
+  box-shadow: 0 8px 28px rgba(20, 20, 20, 0.22);
 
   @include r.up(lg) {
     max-width: 36rem;
@@ -446,7 +545,7 @@ label {
   font-weight: 600;
   font-size: 0.875rem;
   margin-bottom: 0.45rem;
-  color: rgba(255, 255, 255, 0.85);
+  color: #fff;
 }
 
 .req {
@@ -458,24 +557,24 @@ input,
 textarea {
   width: 100%;
   padding: 0.7rem 1rem;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid #d4cfc4;
   border-radius: 8px;
   font: inherit;
   font-size: 0.95rem;
-  color: #fff;
-  background-color: #1f1f1f;
+  color: var(--secondary-bg-color);
+  background-color: #fff;
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
 
   &::placeholder {
-    color: rgba(255, 255, 255, 0.3);
+    color: #8a847a;
   }
 
   &:focus {
     outline: none;
-    border-color: var(--secondary-bg-color);
-    box-shadow: 0 0 0 3px rgba(0, 178, 215, 0.15);
+    border-color: var(--brand-gold-ink);
+    box-shadow: 0 0 0 3px var(--tertiary-bg-faded);
   }
 }
 
@@ -487,23 +586,15 @@ textarea {
 .field-error {
   margin: 0.35rem 0 0;
   font-size: 0.825rem;
-  color: #f87171;
+  color: #fecaca;
 }
 
 .form-banner {
   margin: 0 0 1rem;
 }
 
-.form-success {
-  margin: 0 0 1rem;
-  font-size: 0.95rem;
-  color: var(--tertiary-bg-color);
-  font-weight: 600;
-}
-
 .submit-btn {
   width: 100%;
-  border: none;
   margin-top: 0.25rem;
 
   @include r.up(sm) {

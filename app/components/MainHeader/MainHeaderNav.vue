@@ -3,7 +3,6 @@ import { navItems } from "./navItems";
 import type { NavItem } from "~/types";
 
 const route = useRoute();
-const openDropdownId = ref<string | null>(null);
 /*  After navigation, desktop flyout stays open via :hover; suppress hover until
     pointer leaves the item or focus enters from outside nav.
 */
@@ -15,14 +14,6 @@ function navItemKey(item: NavItem): string {
 
 function submenuId(dropdownId: string): string {
   return `nav-${dropdownId}-submenu`;
-}
-
-function toggleDropdown(id: string): void {
-  openDropdownId.value = openDropdownId.value === id ? null : id;
-}
-
-function closeDropdown(): void {
-  openDropdownId.value = null;
 }
 
 function onDropdownMouseLeave(): void {
@@ -40,7 +31,6 @@ function onNavFocusIn(event: FocusEvent): void {
 watch(
   () => route.path,
   () => {
-    closeDropdown();
     suppressDesktopHoverFlyout.value = true;
     if (import.meta.client) {
       const el = document.activeElement;
@@ -68,44 +58,18 @@ watch(
       <li
         v-else
         class="navlink navlink--dropdown"
-        :class="{ 'navlink--submenu-open': openDropdownId === item.id }"
-        @keydown.escape="closeDropdown"
         @mouseleave="onDropdownMouseLeave"
       >
-        <div class="navlink-dropdown-row">
-          <RouterLink
-            :to="item.to"
-            class="navlink-text navlink-text--with-flyout"
-            @click="closeDropdown"
-          >
-            {{ item.label }}
-          </RouterLink>
-          <button
-            type="button"
-            class="navlink-submenu-toggle"
-            :aria-expanded="openDropdownId === item.id ? 'true' : 'false'"
-            :aria-controls="submenuId(item.id)"
-            :aria-label="`Toggle ${item.label} submenu`"
-            @click="toggleDropdown(item.id)"
-          >
-            <AppIcon
-              name="chevronDown"
-              class="navlink-submenu-toggle-icon"
-              aria-hidden="true"
-            />
-          </button>
-        </div>
+        <RouterLink :to="item.to" class="navlink-text navlink-text--with-flyout">
+          {{ item.label }}
+        </RouterLink>
         <ul :id="submenuId(item.id)" class="submenu" role="list">
           <li
             v-for="child in item.children"
             :key="child.to"
             class="submenu-item"
           >
-            <RouterLink
-              :to="child.to"
-              class="submenu-link"
-              @click="closeDropdown"
-            >
+            <RouterLink :to="child.to" class="submenu-link">
               {{ child.label }}
             </RouterLink>
           </li>
@@ -126,6 +90,13 @@ watch(
   align-items: stretch;
   gap: 0.25rem;
 
+  @include r.down(xl) {
+    width: 100%;
+    gap: 0.5rem;
+    flex: 0 0 auto;
+    justify-content: flex-start;
+  }
+
   @include r.up(xl) {
     flex-direction: row;
     align-items: center;
@@ -134,10 +105,18 @@ watch(
 
   .navlink {
     position: relative;
-    height: 100%;
     letter-spacing: 1.2px;
     text-align: right;
     cursor: pointer;
+
+    @include r.down(xl) {
+      height: auto;
+      flex: 0 0 auto;
+    }
+
+    @include r.up(xl) {
+      height: 100%;
+    }
 
     .navlink-text {
       display: inline-block;
@@ -155,8 +134,7 @@ watch(
       }
 
       @include r.down(xl) {
-        /* Shared right gutter: disclosure column on dropdown rows, empty on plain links */
-        padding: 0.9rem calc(1rem + 2.25rem) 0.9rem 1rem;
+        padding: 0.75rem 1rem;
       }
 
       @include r.up(xl) {
@@ -164,6 +142,7 @@ watch(
         padding: 0 1.75rem;
         border-radius: 0;
         background: transparent;
+        color: #fff;
         font-size: 15px;
 
         &:after {
@@ -174,7 +153,7 @@ watch(
           width: 0;
           transform: translateX(-50%);
           transition: all 0.3s;
-          background-color: var(--primary-bg-color);
+          background-color: var(--tertiary-bg-color);
           height: 3px;
         }
 
@@ -248,19 +227,6 @@ watch(
     }
   }
 
-  .navlink-dropdown-row {
-    position: relative;
-    width: 100%;
-
-    @include r.down(xl) {
-      display: block;
-    }
-
-    @include r.up(xl) {
-      display: contents;
-    }
-  }
-
   .navlink .navlink-text--with-flyout {
     text-align: right;
 
@@ -274,45 +240,6 @@ watch(
     }
   }
 
-  .navlink-submenu-toggle {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    min-width: 2rem;
-    padding: 0.25rem;
-    border-radius: 7px;
-    border: none;
-    background-color: var(--secondary-bg-color);
-    color: var(--secondary-text-color);
-    cursor: pointer;
-    transition:
-      background 0.2s ease,
-      transform 0.25s ease;
-
-    @include r.down(xl) {
-      position: absolute;
-      right: 0.5rem;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 1;
-    }
-
-    @include r.up(xl) {
-      display: none;
-    }
-  }
-
-  .navlink-submenu-toggle-icon {
-    width: 0.75rem;
-    height: 0.75rem;
-    transition: transform 0.25s ease;
-  }
-
-  .navlink--submenu-open .navlink-submenu-toggle-icon {
-    transform: rotate(180deg);
-  }
-
   .submenu {
     list-style: none;
     margin: 0;
@@ -321,14 +248,8 @@ watch(
 
     @include r.down(xl) {
       display: block;
-      max-height: 0;
-      overflow: hidden;
-      opacity: 0;
-      transition:
-        max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-        opacity 0.25s ease;
-      border-left: 3px solid var(--tertiary-bg-color);
-      margin: 0.15rem 0 0.35rem 0.75rem;
+      border-left: 3px solid var(--brand-gold-ink);
+      margin: 0.15rem 0 0.25rem 0.75rem;
       padding-left: 0.5rem;
     }
 
@@ -344,7 +265,7 @@ watch(
       background: #fff;
       border-radius: 12px;
       box-shadow:
-        0 12px 40px rgba(27, 37, 71, 0.22),
+        0 12px 40px rgba(0, 0, 0, 0.22),
         0 2px 8px rgba(0, 0, 0, 0.16);
       z-index: 1010;
       opacity: 0;
@@ -364,13 +285,6 @@ watch(
         bottom: 100%;
         height: 12px;
       }
-    }
-  }
-
-  .navlink--submenu-open .submenu {
-    @include r.down(xl) {
-      max-height: 30rem;
-      opacity: 1;
     }
   }
 

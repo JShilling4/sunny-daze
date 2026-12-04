@@ -1,5 +1,5 @@
 import type { IconDefinition } from "@fortawesome/fontawesome-svg-core";
-import { faFacebook } from "@fortawesome/free-brands-svg-icons";
+import { faFacebook, faYelp } from "@fortawesome/free-brands-svg-icons";
 import {
   faArrowRight,
   faBars,
@@ -10,7 +10,6 @@ import {
   faCircleChevronRight,
   faCommentDollar,
   faDroplet,
-  faEnvelope,
   faFilter,
   faFlask,
   faFaucet,
@@ -18,6 +17,9 @@ import {
   faHammer,
   faHandshake,
   faHouse,
+  faHouseChimneyCrack,
+  faHouseCrack,
+  faHouseFloodWater,
   faIndustry,
   faLayerGroup,
   faLink,
@@ -58,7 +60,6 @@ const ICONS_MAP = {
   circleChevronRight: fa(faCircleChevronRight),
   commentDollar: fa(faCommentDollar),
   droplet: fa(faDroplet),
-  envelope: fa(faEnvelope),
   facebook: fa(faFacebook),
   filter: fa(faFilter),
   flask: fa(faFlask),
@@ -67,6 +68,9 @@ const ICONS_MAP = {
   hammer: fa(faHammer),
   handshake: fa(faHandshake),
   house: fa(faHouse),
+  houseChimneyCrack: fa(faHouseChimneyCrack),
+  houseCrack: fa(faHouseCrack),
+  houseFloodWater: fa(faHouseFloodWater),
   industry: fa(faIndustry),
   layerGroup: fa(faLayerGroup),
   link: fa(faLink),
@@ -83,6 +87,7 @@ const ICONS_MAP = {
   water: fa(faWater),
   wind: fa(faWind),
   wrench: fa(faWrench),
+  yelp: fa(faYelp),
 } as const;
 
 export type AppIconName = keyof typeof ICONS_MAP;

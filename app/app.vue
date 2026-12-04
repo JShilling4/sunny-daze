@@ -1,51 +1,16 @@
 <script setup lang="ts">
 import {
-  companyName,
-  companyDescription,
-  companyEmail,
-} from "~/constants/company";
-import { useSiteLive } from "~/composables/useSiteLive";
+  buildBusinessSchema,
+  jsonLdScript,
+} from "~/utils/structured-data";
 
-const gtmId = "";
-const { siteLive } = useSiteLive();
-
-useHead(() => {
-  const scripts = [];
-
-  if (siteLive.value) {
-    scripts.push({
-      key: "gtm",
-      innerHTML: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','${gtmId}');`,
-    });
-  }
-
-  scripts.push({
-    type: "application/ld+json",
-    innerHTML: JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "ProfessionalService",
-      name: companyName,
-      description: companyDescription,
-      url: "",
-      email: companyEmail,
-      areaServed: [
-        {
-          "@type": "",
-          name: "",
-          containedInPlace: { "@type": "State", name: "Indiana" },
-        },
-      ],
-      serviceType: [],
-      priceRange: "$$",
-      knowsAbout: [],
-    }),
-  });
-
-  return { script: scripts };
+useHead({
+  script: [
+    {
+      type: "application/ld+json",
+      innerHTML: jsonLdScript(buildBusinessSchema()),
+    },
+  ],
 });
 </script>
 
@@ -61,7 +26,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 @use "~/styles/responsive" as r;
 
 .app {
-  background-color: var(--base-dark-bg-color);
+  background-color: #fff;
 }
 
 .page-wrapper {

@@ -18,8 +18,8 @@ const { maxW = "1400px" } = defineProps<{
   max-width: v-bind(maxW);
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 
   @include r.up(md) {
     padding-left: 1.5rem;
