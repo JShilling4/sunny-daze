@@ -1,7 +1,13 @@
 import type { Nitro, NitroConfig } from "nitropack";
 import { iconifyClientBundleIcons } from "./app/constants/iconify-client-bundle";
+import { gtmIds } from "./app/constants/analytics";
+import { companyName, companySiteUrl } from "./app/constants/company";
+import { allowSearchIndexing, robotsDirective } from "./app/constants/seo";
 
 // https://nuxt.com/docs/api/configuration/nuxt-config
+
+const ogImageUrl = `${companySiteUrl}/images/placeholder.webp`;
+const ogImageAlt = companyName;
 
 function stripUseAppConfigFromNitroImportPresets(nitroConfig: NitroConfig) {
   const imports = nitroConfig.imports;
@@ -44,6 +50,10 @@ export default defineNuxtConfig({
         stripUseAppConfigFromNitroImportPresets(nitro.options);
       },
     ],
+    prerender: {
+      autoSubfolderIndex: false, // Generates /about.html instead of /about/index.html
+      routes: ["/robots.txt"],
+    },
   },
   runtimeConfig: {
     resendApiKey: "",
@@ -51,7 +61,6 @@ export default defineNuxtConfig({
     contactEmail2: "",
     fromEmail: "",
     public: {
-      /** Flip to true via NUXT_PUBLIC_SITE_LIVE when the site is ready for indexing. */
       siteLive: process.env.NUXT_PUBLIC_SITE_LIVE === "true",
     },
   },
@@ -72,7 +81,7 @@ export default defineNuxtConfig({
   },
   app: {
     head: {
-      title: "",
+      title: companyName,
       htmlAttrs: {
         lang: "en",
       },
@@ -81,10 +90,18 @@ export default defineNuxtConfig({
           name: "description",
           content: "",
         },
-        { name: "robots", content: "noindex, nofollow" },
+        {
+          key: "robots",
+          name: "robots",
+          content: robotsDirective(process.env.NUXT_PUBLIC_SITE_LIVE),
+        },
         {
           property: "og:site_name",
-          content: "",
+          content: companyName,
+        },
+        {
+          property: "og:url",
+          content: companySiteUrl,
         },
         {
           property: "og:type",
@@ -92,7 +109,7 @@ export default defineNuxtConfig({
         },
         {
           property: "og:title",
-          content: "",
+          content: companyName,
         },
         {
           property: "og:description",
@@ -104,11 +121,11 @@ export default defineNuxtConfig({
         },
         {
           name: "twitter:image",
-          content: "https://[].com/images/og-image.png",
+          content: ogImageUrl,
         },
         {
           name: "twitter:image:alt",
-          content: "",
+          content: ogImageAlt,
         },
         {
           property: "og:locale",
@@ -116,29 +133,31 @@ export default defineNuxtConfig({
         },
         {
           property: "og:image",
-          content: "https://[].com/images/og-image.png",
+          content: ogImageUrl,
         },
-        { property: "og:image:type", content: "image/png" },
-        { property: "og:image:width", content: "1200" },
-        { property: "og:image:height", content: "596" },
+        { property: "og:image:type", content: "image/webp" },
+        { property: "og:image:width", content: "1536" },
+        { property: "og:image:height", content: "1024" },
         {
           property: "og:image:alt",
-          content: "",
+          content: ogImageAlt,
         },
+        { name: "theme-color", content: "#141414" },
+        { name: "apple-mobile-web-app-title", content: companyName },
       ],
+      script: [
+        ...gtmIds.map((id) => ({
+          key: `gtm-${id}`,
+          type: "text/javascript",
+          tagPriority: "high" as const,
+        })),
+      ],
+      noscript: gtmIds.map((id) => ({
+        key: `gtm-noscript-${id}`,
+        tagPosition: "bodyOpen" as const,
+      })),
       link: [
-        // Per-page canonicals are set in each page's useHead.
-        // A global canonical pointing to the homepage would cause every inner
-        // page to be canonicalized to "/" — a significant SEO error.
-        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
-        {
-          rel: "icon",
-          type: "image/png",
-          sizes: "96x96",
-          href: "/favicon-96x96.png",
-        },
         { rel: "icon", href: "/favicon.ico", sizes: "any" },
-        { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
         { rel: "manifest", href: "/site.webmanifest" },
       ],
     },
@@ -146,7 +165,7 @@ export default defineNuxtConfig({
   image: {
     quality: 94,
   },
-  css: ["/styles/main.scss"],
+  css: ["~/styles/main.scss"],
   vite: {
     optimizeDeps: {
       include: [
@@ -157,7 +176,22 @@ export default defineNuxtConfig({
       ],
     },
   },
-  compatibilityDate: "",
+  compatibilityDate: "2026-06-03",
   devtools: { enabled: true },
-  routeRules: {},
+  routeRules: {
+    "/thank-you": {
+      prerender: false,
+      headers: {
+        "X-Robots-Tag": "noindex, nofollow",
+        "Cache-Control": "private, no-store",
+      },
+    },
+    ...(allowSearchIndexing(process.env.NUXT_PUBLIC_SITE_LIVE)
+      ? {}
+      : {
+          "/**": {
+            headers: { "X-Robots-Tag": "noindex, nofollow" },
+          },
+        }),
+  },
 });
