@@ -1,23 +1,9 @@
 <script setup lang="ts">
-import { thumbtackReviewCountLabel } from "~/constants/company";
-
 const benefits = [
-  {
-    title: "Free Estimates",
-    desc: "No-pressure, no-obligation inspections and estimates so you know exactly what needs to be done and what it will cost.",
-  },
-  {
-    title: "Local Experts",
-    desc: "Based in Columbus, Ohio. We work on homes in the neighborhoods around our shop.",
-  },
-  {
-    title: "Experience",
-    desc: "Over a decade of hands-on experience.",
-  },
-  {
-    title: "Trusted",
-    desc: `Licensed and insured. Top Pro on Thumbtack with ${thumbtackReviewCountLabel} 5-star reviews.`,
-  },
+  { title: "", desc: "" },
+  { title: "", desc: "" },
+  { title: "", desc: "" },
+  { title: "", desc: "" },
 ] as const;
 </script>
 
@@ -26,15 +12,15 @@ const benefits = [
     <AppContainer>
       <HomeSectionHeading
         variant="inverse"
-        label="Why Choose Us"
-        heading="A Columbus Team You Can Count On"
+        label=""
+        heading=""
         heading-id="home-benefits-heading"
       />
 
       <ul class="home-benefits__list">
         <li
-          v-for="item in benefits"
-          :key="item.title"
+          v-for="(item, index) in benefits"
+          :key="index"
           class="home-benefits__item"
         >
           <h3 class="home-benefits__title">

@@ -1,13 +1,13 @@
 <script setup lang="ts">
-import { faqs, faqCategories } from "~/constants/faqs";
-import { companyName, servicePhones } from "~/constants/company";
+import { faqs } from "~/constants/faqs";
+import { firstServicePhone } from "~/constants/company";
 import {
   absoluteUrl,
   buildBreadcrumbSchema,
   jsonLdScript,
 } from "~/utils/structured-data";
 
-const firstServicePhone = servicePhones[0]!;
+const phone = firstServicePhone();
 
 const pagePath = "/faqs";
 const pageUrl = absoluteUrl(pagePath);
@@ -18,9 +18,8 @@ const breadcrumbItems = [
   { label: "FAQs", to: pagePath },
 ];
 
-const pageTitle = `Frequently Asked Questions | ${companyName}`;
-const metaDescription =
-  "Answers about basement waterproofing, foundation repair, crawl space encapsulation, inspections, pricing, and warranties from Edward Home Repair in Central Ohio.";
+const pageTitle = "";
+const metaDescription = "";
 
 const faqSchema = {
   "@context": "https://schema.org",
@@ -63,55 +62,22 @@ useHead({
   ],
 });
 
-const activeCategory = ref<string>("all");
-
-const filteredFaqs = computed(() => {
-  if (activeCategory.value === "all") return faqs;
-  return faqs.filter((f) => f.category === activeCategory.value);
-});
 </script>
 
 <template>
   <div>
     <SubpageHero
-      heading="Frequently Asked Questions"
-      eyebrow="Common Questions"
+      heading=""
+      eyebrow=""
       :breadcrumbs="breadcrumbItems"
     />
 
     <section class="faqs-page" aria-labelledby="faqs-heading">
       <AppContainer>
-        <h2 id="faqs-heading" class="sr-only">Browse questions by topic</h2>
-
-        <div
-          class="faqs-filter"
-          role="group"
-          aria-label="Filter questions by topic"
-        >
-          <button
-            type="button"
-            class="faqs-filter__btn"
-            :class="{ 'faqs-filter__btn--active': activeCategory === 'all' }"
-            :aria-pressed="activeCategory === 'all'"
-            @click="activeCategory = 'all'"
-          >
-            All
-          </button>
-          <button
-            v-for="cat in faqCategories"
-            :key="cat.id"
-            type="button"
-            class="faqs-filter__btn"
-            :class="{ 'faqs-filter__btn--active': activeCategory === cat.id }"
-            :aria-pressed="activeCategory === cat.id"
-            @click="activeCategory = cat.id"
-          >
-            {{ cat.label }}
-          </button>
-        </div>
+        <h2 id="faqs-heading" class="sr-only"></h2>
 
         <div class="faqs-list">
-          <details v-for="faq in filteredFaqs" :key="faq.id" class="faqs-item">
+          <details v-for="faq in faqs" :key="faq.id" class="faqs-item">
             <summary class="faqs-item__question">
               {{ faq.question }}
               <AppIcon
@@ -123,35 +89,21 @@ const filteredFaqs = computed(() => {
             <p class="faqs-item__answer">{{ faq.answer }}</p>
           </details>
 
-          <p v-if="filteredFaqs.length === 0" class="faqs-empty">
-            <template v-if="faqs.length === 0">
-              No questions yet. Call or schedule an inspection and we will
-              answer yours.
-            </template>
-            <template v-else>
-              No questions in this category yet.
-              <button
-                type="button"
-                class="faqs-empty__link"
-                @click="activeCategory = 'all'"
-              >
-                View all questions
-              </button>
-            </template>
-          </p>
+          <p v-if="faqs.length === 0" class="faqs-empty"></p>
         </div>
 
         <div class="faqs-contact">
-          <p class="faqs-contact__text">
-            Still have a question? We are happy to walk through your crawl space
-            on a free inspection—no obligation.
-          </p>
+          <p class="faqs-contact__text"></p>
           <AppButton to="/free-estimate" variant="primary" raised>
-            <span class="hide-mobile">Schedule Free Inspection</span>
-            <span class="show-mobile-only">Free Inspection</span>
+            <span class="hide-mobile"></span>
+            <span class="show-mobile-only"></span>
           </AppButton>
-          <AppButton :href="firstServicePhone.tel" variant="outline-secondary">
-            Call {{ firstServicePhone.display }}
+          <AppButton
+            v-if="phone"
+            :href="phone.tel"
+            variant="outline-secondary"
+          >
+            {{ phone.display }}
           </AppButton>
         </div>
       </AppContainer>

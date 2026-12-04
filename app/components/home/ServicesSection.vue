@@ -10,8 +10,8 @@ const serviceGroups = homeServicesByGroup();
     <AppContainer>
       <div class="home-services__layout">
         <HomeSectionHeading
-          label="What We Fix"
-          heading="Basement, Drainage & Crawl Space Services"
+          label=""
+          heading=""
           heading-id="home-services-heading"
         />
 
@@ -53,12 +53,8 @@ const serviceGroups = homeServicesByGroup();
           </ul>
 
           <div class="home-services__unsure">
-            <p class="home-services__unsure-copy">
-              Not sure what you're dealing with?
-            </p>
-            <AppButton to="/free-estimate" variant="primary" raised>
-              Get a free inspection
-            </AppButton>
+            <p class="home-services__unsure-copy"></p>
+            <AppButton to="/free-estimate" variant="primary" raised></AppButton>
           </div>
         </div>
       </div>

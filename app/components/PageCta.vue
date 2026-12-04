@@ -1,10 +1,10 @@
 <script setup lang="ts">
-import { servicePhones } from "~/constants/company";
+import { firstServicePhone } from "~/constants/company";
 
 const {
   heading,
   subtext,
-  buttonText = "Get a Free Estimate",
+  buttonText = "",
   buttonTo = "/free-estimate",
 } = defineProps<{
   heading: string;
@@ -14,7 +14,7 @@ const {
   buttonTo?: string;
 }>();
 
-const firstServicePhone = servicePhones[0]!;
+const phone = firstServicePhone();
 </script>
 
 <template>
@@ -30,9 +30,13 @@ const firstServicePhone = servicePhones[0]!;
           <AppButton :to="buttonTo" variant="white" raised>
             {{ buttonText }}
           </AppButton>
-          <AppButton :href="firstServicePhone.tel" variant="outline-white">
+          <AppButton
+            v-if="phone"
+            :href="phone.tel"
+            variant="outline-white"
+          >
             <AppIcon name="phone" aria-hidden="true" />
-            {{ firstServicePhone.display }}
+            {{ phone.display }}
           </AppButton>
         </div>
       </div>

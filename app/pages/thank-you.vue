@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { companyName, servicePhones } from "~/constants/company";
+import { firstServicePhone } from "~/constants/company";
 import {
   absoluteUrl,
   buildBreadcrumbSchema,
   jsonLdScript,
 } from "~/utils/structured-data";
 
-const firstServicePhone = servicePhones[0]!;
+const phone = firstServicePhone();
 
 const pagePath = "/thank-you";
 const pageUrl = absoluteUrl(pagePath);
@@ -16,8 +16,8 @@ const breadcrumbItems = [
   { label: "Thank You", to: pagePath },
 ];
 
-const pageTitle = `Thank You | ${companyName}`;
-const metaDescription = `Your message was sent. ${companyName} will follow up about your crawl space, waterproofing, or structural repair request in Central Ohio.`;
+const pageTitle = "";
+const metaDescription = "";
 
 useHead({
   title: pageTitle,
@@ -40,37 +40,33 @@ useHead({
 
 <template>
   <div>
-    <SubpageHero
-      heading="Thank You"
-      eyebrow="Message Sent"
-      :breadcrumbs="breadcrumbItems"
-    />
+    <SubpageHero heading="" eyebrow="" :breadcrumbs="breadcrumbItems" />
     <section class="thanks" aria-labelledby="thanks-heading">
       <AppContainer>
         <div class="panel">
-          <h2 id="thanks-heading" class="title">We received your message</h2>
-          <p class="lead">
-            Thanks — your message was sent. A member of our team will reach out
-            shortly.
-          </p>
+          <h2 id="thanks-heading" class="title"></h2>
+          <p class="lead"></p>
 
           <div class="next">
-            <h3 class="next__title">What happens next</h3>
+            <h3 class="next__title"></h3>
             <ol class="next__list">
-              <li>Our team reviews your request promptly</li>
-              <li>We schedule a free inspection at a time that works for you</li>
-              <li>You get a clear plan and estimate before any work begins</li>
+              <li></li>
+              <li></li>
+              <li></li>
             </ol>
           </div>
 
           <div class="actions">
-            <AppButton :href="firstServicePhone.tel" variant="gold" raised>
+            <AppButton
+              v-if="phone"
+              :href="phone.tel"
+              variant="gold"
+              raised
+            >
               <AppIcon name="phone" aria-hidden="true" />
-              Call {{ firstServicePhone.display }}
+              {{ phone.display }}
             </AppButton>
-            <AppButton to="/" variant="outline-secondary">
-              Back to home
-            </AppButton>
+            <AppButton to="/" variant="outline-secondary">Home</AppButton>
           </div>
         </div>
       </AppContainer>

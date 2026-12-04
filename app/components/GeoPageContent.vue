@@ -28,45 +28,9 @@ interface GeoService {
   links: GeoServiceLink[];
 }
 
-const services: GeoService[] = [
-  {
-    title: "Waterproofing & Moisture",
-    icon: "water",
-    bullets: [
-      "Basement waterproofing for clay soils and wet seasons",
-      "Downspout repair and yard drainage solutions to move water away from the house",
-      "Crawl space encapsulation to seal ground moisture",
-    ],
-    links: [
-      { label: "Basement Waterproofing", to: "/services/basement-waterproofing" },
-      { label: "Downspout Repair", to: "/services/downspout-repair" },
-      { label: "Yard Drainage Solutions", to: "/services/yard-drainage" },
-      { label: "Encapsulation", to: "/services/crawl-space-encapsulation" },
-    ],
-  },
-  {
-    title: "Foundation & Walls",
-    icon: "hammer",
-    bullets: [
-      "Foundation repair for settlement and sticking doors",
-      "Carbon fiber reinforcement for bowing block walls",
-      "Basement wall repair when cracks and movement show up",
-    ],
-    links: [
-      { label: "Foundation Repair", to: "/services/foundation-repair" },
-      { label: "Carbon Fiber", to: "/services/carbon-fiber-reinforcement" },
-      { label: "Wall Repair", to: "/services/basement-wall-repair" },
-    ],
-  },
-];
+const services: GeoService[] = [];
 
-const trustPoints = [
-  "Local Central Ohio crew for waterproofing and foundation repair",
-  "Free inspections with clear recommendations—no pressure sales tactics",
-  "Lifetime transferable warranties on drainage and encapsulation systems",
-  "Clean job sites and respectful work inside your home",
-  "Moisture control, structural repair, and mold remediation under one roof",
-];
+const trustPoints: string[] = [];
 </script>
 
 <template>
@@ -75,18 +39,8 @@ const trustPoints = [
       <AppContainer>
         <div class="gp-intro-inner">
           <p class="gp-intro-text">
-            Edward Home Repair serves homeowners throughout
-            <strong>{{ city }}</strong> and
-            <strong>{{ county }} County</strong>. We diagnose moisture, mold,
-            and structural problems below your first floor—and fix them with
-            basement waterproofing, foundation repair, and crawl space
-            encapsulation built for Central Ohio clay.
-          </p>
-          <p class="gp-intro-text">
-            Whether you notice musty odors, cold floors, standing water, or
-            sagging joists, our crew explains what we find and what it will take
-            to solve it for good. Every project starts with a free crawl space
-            inspection.
+            <strong>{{ city }}</strong>
+            <strong>{{ county }}</strong>
           </p>
         </div>
       </AppContainer>
@@ -94,7 +48,7 @@ const trustPoints = [
 
     <section class="gp-services">
       <AppContainer>
-        <h2 class="gp-services-heading">What We Do in {{ city }}</h2>
+        <h2 class="gp-services-heading">{{ city }}</h2>
         <div class="gp-service-cards">
           <article
             v-for="svc in services"
@@ -113,7 +67,7 @@ const trustPoints = [
             <ul class="gp-service-links">
               <li v-for="link in svc.links" :key="link.to">
                 <NuxtLink :to="link.to" class="gp-service-link">
-                  Explore {{ link.label }}
+                  {{ link.label }}
                   <AppIcon
                     name="arrowRight"
                     class="gp-service-arrow"
@@ -130,28 +84,9 @@ const trustPoints = [
     <section class="gp-local">
       <AppContainer>
         <div class="gp-local-inner">
-          <h2 class="gp-local-heading">
-            Homes in {{ county }} County, Ohio
-          </h2>
-          <p class="gp-local-text">
-            <template v-if="localBlurb">{{ localBlurb }}</template>
-            <template v-else>
-              Homes in {{ city }} and across {{ county }} County often sit on
-              clay-heavy soils that hold groundwater after rain and snowmelt.
-              Ventilated crawl spaces pull humid summer air inside, which leads
-              to condensation on joists, musty indoor air, and mold on wood
-              framing. Winter freeze-thaw cycles can worsen cracks and allow
-              more moisture in over time.
-            </template>
-          </p>
-          <p class="gp-local-text">
-            <template v-if="localDetail">{{ localDetail }}</template>
-            <template v-else>
-              We see these patterns across Central Ohio. Waterproofing,
-              foundation support, and encapsulation are scoped to the house in
-              front of us.
-            </template>
-          </p>
+          <h2 class="gp-local-heading">{{ county }}</h2>
+          <p v-if="localBlurb" class="gp-local-text">{{ localBlurb }}</p>
+          <p v-if="localDetail" class="gp-local-text">{{ localDetail }}</p>
         </div>
       </AppContainer>
     </section>
@@ -159,7 +94,7 @@ const trustPoints = [
     <section class="gp-why">
       <AppContainer>
         <div class="gp-why-inner">
-          <h2 class="gp-why-heading">Why {{ city }} Homeowners Choose Us</h2>
+          <h2 class="gp-why-heading">{{ city }}</h2>
           <ul class="gp-why-list">
             <li
               v-for="(point, index) in trustPoints"
@@ -181,11 +116,8 @@ const trustPoints = [
     <section class="gp-nearby">
       <AppContainer>
         <div class="gp-nearby-inner">
-          <h2 class="gp-nearby-heading">Also Serving Nearby Communities</h2>
-          <p class="gp-nearby-lead">
-            In addition to {{ city }}, we regularly work in these nearby
-            Central Ohio communities:
-          </p>
+          <h2 class="gp-nearby-heading">{{ city }}</h2>
+          <p class="gp-nearby-lead"></p>
           <ul class="gp-nearby-list">
             <li
               v-for="nearby in nearbyCities"
@@ -198,24 +130,23 @@ const trustPoints = [
                 aria-hidden="true"
               />
               <NuxtLink :to="serviceAreaGeoPath(nearby)" class="gp-nearby-link">
-                {{ nearby }}, OH
+                {{ nearby }}
               </NuxtLink>
             </li>
           </ul>
           <p class="gp-nearby-note">
-            Don&rsquo;t see your town?
             <NuxtLink to="/service-area" class="gp-nearby-all-link">
-              View our full service area
+              Service Area
             </NuxtLink>
-            or call us. {{ serviceAreaRadiusBlurb }}
+            {{ serviceAreaRadiusBlurb }}
           </p>
         </div>
       </AppContainer>
     </section>
 
     <PageCta
-      :heading="`Ready for a Free Inspection in ${city}?`"
-      :subtext="`Call ${city} homeowners trust for moisture control, encapsulation, and structural repairs—or request an estimate online.`"
+      :heading="city"
+      subtext=""
       heading-id="geo-page-cta-heading"
     />
   </div>

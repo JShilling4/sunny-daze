@@ -2,18 +2,18 @@
 const steps = [
   {
     number: "01",
-    title: "Free Inspection",
-    desc: "We inspect the basement, crawl space, or foundation and show you the moisture, drainage, and structural problems. No charge.",
+    title: "",
+    desc: "",
   },
   {
     number: "02",
-    title: "Custom Plan",
-    desc: "We write a plan for your home and walk through the work, the timeline, and the cost before anything starts.",
+    title: "",
+    desc: "",
   },
   {
     number: "03",
-    title: "Expert Repair",
-    desc: "Our crew does the waterproofing or foundation repair and cleans up when the job is done.",
+    title: "",
+    desc: "",
   },
 ] as const;
 </script>
@@ -22,10 +22,10 @@ const steps = [
   <section class="home-process" aria-labelledby="home-process-heading">
     <AppContainer>
       <HomeSectionHeading
-        label="Our Process"
-        heading="From the Inspection to the Finished Repair"
+        label=""
+        heading=""
         heading-id="home-process-heading"
-        subtext="Basement waterproofing, crawl space work, and foundation repair follow the same three steps."
+        subtext=""
       />
 
       <ol class="home-process__steps">
@@ -40,8 +40,8 @@ const steps = [
 
       <div class="home-process__cta">
         <AppButton to="/free-estimate" variant="primary" raised>
-          <span class="hide-mobile">Schedule Free Inspection</span>
-          <span class="show-mobile-only">Free Inspection</span>
+          <span class="hide-mobile"></span>
+          <span class="show-mobile-only"></span>
         </AppButton>
       </div>
     </AppContainer>

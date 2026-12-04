@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { NuxtError } from "#app";
-import { companyName, servicePhones } from "~/constants/company";
+import { companyName, firstServicePhone } from "~/constants/company";
 import type { BreadcrumbItem } from "~/utils/structured-data";
 
 const props = defineProps({
@@ -10,7 +10,7 @@ const props = defineProps({
   },
 });
 
-const firstServicePhone = servicePhones[0]!;
+const phone = firstServicePhone();
 
 const isNotFound = computed(() => props.error?.statusCode === 404);
 
@@ -22,15 +22,9 @@ const requestedPath = computed(() => {
   return path.length > 180 ? `${path.slice(0, 177)}…` : path;
 });
 
-const heading = computed(() =>
-  isNotFound.value ? "Page Not Found" : "Something Went Wrong",
-);
+const heading = computed(() => "");
 
-const lead = computed(() =>
-  isNotFound.value
-    ? "That address isn't a page on this site. Head home, browse services, or call and we'll point you the right way."
-    : "This page didn't load. Refresh and try again, or call us and we'll help from here.",
-);
+const lead = computed(() => "");
 
 const breadcrumbItems = computed<BreadcrumbItem[]>(() => [
   { label: "Home", to: "/" },
@@ -39,11 +33,7 @@ const breadcrumbItems = computed<BreadcrumbItem[]>(() => [
 
 const pageTitle = computed(() => `${heading.value} | ${companyName}`);
 
-const metaDescription = computed(() =>
-  isNotFound.value
-    ? `That page isn't on the ${companyName} site. Basement waterproofing, crawl space encapsulation, and foundation repair in Columbus, Ohio.`
-    : `This page didn't load. Call ${companyName} in Columbus, Ohio for waterproofing, crawl space, and foundation repair.`,
-);
+const metaDescription = computed(() => "");
 
 const helpfulLinks = [
   { label: "Services", to: "/services" },
@@ -122,43 +112,37 @@ function reloadPage() {
     <main>
       <SubpageHero
         :heading="heading"
-        :eyebrow="isNotFound ? '404' : 'Error'"
+        :eyebrow="String(error.statusCode ?? '')"
         :breadcrumbs="breadcrumbItems"
       />
       <section class="missing" aria-labelledby="missing-heading">
         <AppContainer>
           <div class="panel">
-            <h2 id="missing-heading" class="title">
-              {{ isNotFound ? "This page isn't here" : "The page didn't load" }}
-            </h2>
+            <h2 id="missing-heading" class="title"></h2>
             <p class="lead">{{ lead }}</p>
             <p v-if="isNotFound && requestedPath" class="path">
-              Nothing at
               <span class="path__value">{{ requestedPath }}</span>
             </p>
 
             <div class="actions">
-              <AppButton to="/" variant="primary" raised>
-                Back to home
-              </AppButton>
+              <AppButton to="/" variant="primary" raised>Home</AppButton>
               <AppButton
                 v-if="!isNotFound"
                 variant="outline-secondary"
                 @click="reloadPage"
-              >
-                Try again
-              </AppButton>
+              ></AppButton>
               <AppButton
-                :href="firstServicePhone.tel"
+                v-if="phone"
+                :href="phone.tel"
                 variant="outline-secondary"
               >
                 <AppIcon name="phone" aria-hidden="true" />
-                Call {{ firstServicePhone.display }}
+                {{ phone.display }}
               </AppButton>
             </div>
 
             <div v-if="isNotFound" class="links">
-              <h3 class="links__title">Common pages</h3>
+              <h3 class="links__title"></h3>
               <ul class="links__list">
                 <li v-for="link in helpfulLinks" :key="link.to">
                   <NuxtLink :to="link.to">{{ link.label }}</NuxtLink>

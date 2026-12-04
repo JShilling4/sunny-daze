@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { companyName, servicePhones } from "~/constants/company";
+import { firstServicePhone } from "~/constants/company";
 import {
   absoluteUrl,
   buildBreadcrumbSchema,
@@ -10,7 +10,7 @@ import {
   type HoneypotField,
 } from "~/utils/contact-honeypot";
 
-const firstServicePhone = servicePhones[0]!;
+const phone = firstServicePhone();
 
 const pagePath = "/contact";
 const pageUrl = absoluteUrl(pagePath);
@@ -20,9 +20,8 @@ const breadcrumbItems = [
   { label: "Contact", to: pagePath },
 ];
 
-const pageTitle = `Contact Us | ${companyName}`;
-const metaDescription =
-  "Send a message to Edward Home Repair in Columbus, Ohio about moisture, waterproofing, or foundation issues.";
+const pageTitle = "";
+const metaDescription = "";
 
 useHead({
   title: pageTitle,
@@ -151,34 +150,27 @@ async function onSubmit() {
 <template>
   <div>
     <SubpageHero
-      heading="Contact Us"
-      eyebrow="Get In Touch"
+      heading=""
+      eyebrow=""
       :breadcrumbs="breadcrumbItems"
     />
     <section class="contact-main" aria-labelledby="contact-heading">
       <AppContainer>
         <div class="layout">
           <div class="intro">
-            <h2 id="contact-heading" class="section-title">
-              Send a Message
-            </h2>
-            <p class="copy">
-              Worried about moisture, musty odors, sagging floors, or mold
-              underneath your home? Tell us what you are seeing and where you
-              are located—we will follow up to help you plan the right fix, with
-              no pressure and no obligation.
-            </p>
+            <h2 id="contact-heading" class="section-title"></h2>
+            <p class="copy"></p>
             <div class="schedule-promo">
-              <p class="schedule-promo__text">
-                Want someone at the house? Pick a time for a free inspection.
-              </p>
-              <AppButton to="/free-estimate" variant="gold" raised>
-                Schedule a Free Inspection
-              </AppButton>
+              <p class="schedule-promo__text"></p>
+              <AppButton to="/free-estimate" variant="gold" raised></AppButton>
             </div>
 
             <div class="contact-info" aria-label="Contact information">
-              <a :href="firstServicePhone.tel" class="contact-info__item">
+              <a
+                v-if="phone"
+                :href="phone.tel"
+                class="contact-info__item"
+              >
                 <div class="contact-info__icon-wrap">
                   <AppIcon
                     name="phone"
@@ -187,24 +179,18 @@ async function onSubmit() {
                   />
                 </div>
                 <div>
-                  <span class="contact-info__label">Call us</span>
-                  <span class="contact-info__value">{{
-                    firstServicePhone.display
-                  }}</span>
+                  <span class="contact-info__label">Phone</span>
+                  <span class="contact-info__value">{{ phone.display }}</span>
                 </div>
               </a>
             </div>
 
             <div class="contact-promise">
-              <h3 class="contact-promise__title">What happens next</h3>
+              <h3 class="contact-promise__title"></h3>
               <ol class="contact-promise__list">
-                <li>Our team reviews your request promptly</li>
-                <li>
-                  We schedule a free inspection at a time that works for you
-                </li>
-                <li>
-                  You get a clear plan and estimate before any work begins
-                </li>
+                <li></li>
+                <li></li>
+                <li></li>
               </ol>
             </div>
           </div>
@@ -317,7 +303,7 @@ async function onSubmit() {
                 name="message"
                 rows="6"
                 required
-                placeholder="E.g. damp crawl space, musty smell, sagging floor—anything that helps us prepare."
+                placeholder=""
                 :aria-invalid="Boolean(errors.message)"
                 :aria-describedby="errors.message ? 'err-message' : undefined"
               />

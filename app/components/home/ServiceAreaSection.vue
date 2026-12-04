@@ -5,7 +5,7 @@ import {
   serviceAreaGeoPath,
 } from "~/constants/service-areas";
 
-const areaSubtext = `${serviceAreaRadiusBlurb} Don't see your city listed? Contact us anyway—we cover nearby townships and unincorporated addresses across Central Ohio.`;
+const areaSubtext = serviceAreaRadiusBlurb;
 </script>
 
 <template>
@@ -15,16 +15,16 @@ const areaSubtext = `${serviceAreaRadiusBlurb} Don't see your city listed? Conta
         <HomeSectionHeading
           class="home-area__intro"
           variant="inverse"
-          label="Our Service Area"
-          heading="Serving Greater Columbus, OH"
+          label=""
+          heading=""
           heading-id="home-area-heading"
           :subtext="areaSubtext"
         />
 
         <figure class="home-area__map">
           <img
-            src="/images/service-area-columbus-oh.webp"
-            alt="Map of the Edward Home Repair service area around Columbus, Ohio, covering communities inside and near I-270 including Dublin, Westerville, Hilliard, Gahanna, Reynoldsburg, Pickerington, and Grove City."
+            src="/images/placeholder.webp"
+            alt=""
             width="1254"
             height="1254"
             loading="lazy"
@@ -50,9 +50,7 @@ const areaSubtext = `${serviceAreaRadiusBlurb} Don't see your city listed? Conta
           </ul>
 
           <div class="home-area__cta">
-            <AppButton to="/service-area" variant="outline-white">
-              View Full Service Area
-            </AppButton>
+            <AppButton to="/service-area" variant="outline-white"></AppButton>
           </div>
         </div>
       </div>

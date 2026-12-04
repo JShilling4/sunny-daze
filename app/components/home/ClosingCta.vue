@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { servicePhones } from "~/constants/company";
+import { firstServicePhone } from "~/constants/company";
 
-const firstServicePhone = servicePhones[0]!;
+const phone = firstServicePhone();
 </script>
 
 <template>
@@ -9,21 +9,18 @@ const firstServicePhone = servicePhones[0]!;
     <AppContainer>
       <div class="home-close__inner">
         <div>
-          <h2 id="home-close-heading" class="home-close__heading">
-            Book the Inspection
-          </h2>
-          <p class="home-close__subtext">
-            We look at the basement, crawl space, or foundation and tell you
-            what it needs, and what it costs, before any work starts.
-          </p>
+          <h2 id="home-close-heading" class="home-close__heading"></h2>
+          <p class="home-close__subtext"></p>
         </div>
         <div class="home-close__actions">
-          <AppButton to="/free-estimate" variant="primary" raised>
-            Get a Free Estimate
-          </AppButton>
-          <AppButton :href="firstServicePhone.tel" variant="outline-secondary">
+          <AppButton to="/free-estimate" variant="primary" raised></AppButton>
+          <AppButton
+            v-if="phone"
+            :href="phone.tel"
+            variant="outline-secondary"
+          >
             <AppIcon name="phone" aria-hidden="true" />
-            {{ firstServicePhone.display }}
+            {{ phone.display }}
           </AppButton>
         </div>
       </div>

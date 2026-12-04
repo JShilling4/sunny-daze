@@ -7,7 +7,7 @@ defineProps<{
   breadcrumbs?: BreadcrumbItem[];
 }>();
 
-const heroBackground = "/images/subpage_hero_bg.webp";
+const heroBackground = "/images/placeholder.webp";
 </script>
 
 <template>

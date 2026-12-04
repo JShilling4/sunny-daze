@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { companyName, companySiteUrl } from "~/constants/company";
+import { companySiteUrl } from "~/constants/company";
 
 const homeUrl = companySiteUrl;
-const homeTitle = `Basement Waterproofing & Foundation Repair | ${companyName} | Columbus, OH`;
-const homeDescription =
-  "Basement waterproofing, foundation and basement wall repair, crawl space encapsulation, and drainage in Columbus, Ohio. Free estimates.";
+const homeTitle = "";
+const homeDescription = "";
 
 useHead({
   title: homeTitle,

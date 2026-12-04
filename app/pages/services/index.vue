@@ -11,10 +11,8 @@ import {
 const pagePath = "/services";
 const pageUrl = absoluteUrl(pagePath);
 
-const pageTitle =
-  "Foundation & Waterproofing Services in Columbus, OH | Edward Home Repair";
-const metaDescription =
-  "Basement waterproofing, downspout repair, yard drainage solutions, foundation repair, and crawl space work from Edward Home Repair in Columbus, Ohio.";
+const pageTitle = "";
+const metaDescription = "";
 
 const breadcrumbItems = [
   { label: "Home", to: "/" },
@@ -37,7 +35,7 @@ const serviceFaqs = faqs.filter((faq) => faq.category === "services");
 const serviceListSchema = {
   "@context": "https://schema.org",
   "@type": "ItemList",
-  name: "Basement and crawl space services",
+  name: "",
   itemListElement: serviceGroups.flatMap((group) => group.services).map(
     (service, index) => ({
       "@type": "ListItem",
@@ -94,37 +92,18 @@ useHead({
 <template>
   <main>
     <SubpageHero
-      heading="Basement, Drainage & Crawl Space Services"
-      eyebrow="Columbus, Ohio"
+      heading=""
+      eyebrow=""
       :breadcrumbs="breadcrumbItems"
     />
 
     <section class="services-intro" aria-labelledby="services-intro-heading">
       <AppContainer>
         <div class="services-intro__inner">
-          <h2 id="services-intro-heading" class="services-intro__heading">
-            Work We Do in Columbus and Central Ohio
-          </h2>
+          <h2 id="services-intro-heading" class="services-intro__heading"></h2>
+          <p></p>
           <p>
-            Edward Home Repair waterproofs basements, repairs downspouts,
-            drains yards that hold water against the house, repairs foundations
-            and basement walls, reinforces bowing walls with carbon fiber,
-            and encapsulates crawl spaces. The
-            crew is based in Columbus and works across Central Ohio.
-          </p>
-          <p>
-            Clay soil here holds groundwater after rain and snowmelt.
-            Freeze-thaw opens cracks that let more water in. Roof water that
-            dumps at the wall, and a yard that slopes toward the house, soak
-            that same clay. Crawl spaces with
-            open vents pull humid summer air under the house, where it
-            condenses on the joists and can leave a musty smell upstairs. If
-            you are not sure which repair fits, start with a free inspection.
-            We look at the basement, crawl space, or foundation and write a
-            plan before any work starts. We also work in nearby cities listed
-            on the
-            <NuxtLink to="/service-area">service area</NuxtLink>
-            page.
+            <NuxtLink to="/service-area">Service Area</NuxtLink>
           </p>
         </div>
       </AppContainer>
@@ -133,10 +112,10 @@ useHead({
     <section class="services-list" aria-labelledby="services-list-heading">
       <AppContainer>
         <SectionHeader
-          eyebrow="What We Fix"
-          heading="Waterproofing, Drainage, Foundation, and Moisture"
+          eyebrow=""
+          heading=""
           heading-id="services-list-heading"
-          subtext="Each service links to its own page. The inspection decides which repair belongs on the plan."
+          subtext=""
         />
 
         <div class="services-groups">
@@ -162,7 +141,7 @@ useHead({
                   <p class="services-card__symptom">{{ service.symptom }}</p>
                   <p class="services-card__detail">{{ service.detail }}</p>
                   <NuxtLink :to="service.path" class="services-card__cta">
-                    Explore {{ service.name }}
+                    {{ service.name }}
                     <AppIcon
                       name="arrowRight"
                       class="services-card__arrow"
@@ -178,18 +157,18 @@ useHead({
     </section>
 
     <FaqSection
-      eyebrow="Common Questions"
-      heading="About These Repairs"
+      eyebrow=""
+      heading=""
       heading-id="services-faq-heading"
       :faqs="serviceFaqs"
       open-first
     />
 
     <PageCta
-      heading="Schedule a Free Inspection"
-      subtext="Tell us what you are seeing and where the house is. We review the request and schedule a free inspection. The estimate is free, and nothing starts until you approve the plan."
+      heading=""
+      subtext=""
       heading-id="services-cta-heading"
-      button-text="Get a free inspection"
+      button-text=""
     />
   </main>
 </template>

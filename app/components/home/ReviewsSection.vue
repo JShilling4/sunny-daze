@@ -12,8 +12,8 @@ const testimonials = featuredTestimonials;
   >
     <AppContainer>
       <HomeSectionHeading
-        label="After the Work"
-        heading="What Owners Said Once the Job Was Done"
+        label=""
+        heading=""
         heading-id="home-reviews-heading"
       />
 

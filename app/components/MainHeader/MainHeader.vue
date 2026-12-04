@@ -73,7 +73,7 @@ function closeMenu(): void {
         <RouterLink class="brand" to="/">
           <img
             class="brand__logo"
-            src="/images/logo-trim.webp"
+            src="/images/placeholder.webp"
             :alt="companyName"
             width="698"
             height="382"

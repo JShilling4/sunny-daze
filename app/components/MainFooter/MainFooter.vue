@@ -38,7 +38,7 @@ const footerQuickLinks: NavSubItem[] = [
             <RouterLink to="/" class="footer-logo">
               <img
                 class="footer-logo__img"
-                src="/images/logo-trim.webp"
+                src="/images/placeholder.webp"
                 :alt="companyName"
                 width="698"
                 height="382"
@@ -46,6 +46,7 @@ const footerQuickLinks: NavSubItem[] = [
             </RouterLink>
             <div class="footer-badges">
               <a
+                v-if="bbbProfileUrl"
                 class="footer-badge footer-badge--bbb"
                 :href="bbbProfileUrl"
                 target="_blank"
@@ -61,6 +62,7 @@ const footerQuickLinks: NavSubItem[] = [
                 />
               </a>
               <a
+                v-if="nfraHomeUrl && nfraLogoUrl"
                 class="footer-badge footer-badge--nfra"
                 :href="nfraHomeUrl"
                 target="_blank"

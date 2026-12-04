@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import {
-  servicePhones,
+  firstServicePhone,
   googleReviewUrl,
   googleReviewRating,
   googleReviewCountLabel,
@@ -12,9 +12,9 @@ import {
   yelpReviewCountLabel,
 } from "~/constants/company";
 
-const firstServicePhone = servicePhones[0]!;
-const heroBackground = "/images/hero_bg.webp";
-const heroWorkCollage = "/images/hero_work_collage.webp";
+const phone = firstServicePhone();
+const heroBackground = "/images/placeholder.webp";
+const heroWorkCollage = "/images/placeholder.webp";
 </script>
 
 <template>
@@ -34,22 +34,14 @@ const heroWorkCollage = "/images/hero_work_collage.webp";
     <AppContainer>
       <div class="hero-inner">
         <div class="content-block">
-          <p class="hero-eyebrow">
-            Columbus Waterproofing &amp; Foundation Repair
-          </p>
-          <h1 class="hero-heading">
-            Protecting Homes From Water &amp; Foundation Damage
-          </h1>
-          <p class="hero-subtext">
-            With over a decade of hands-on experience, Edward Home Repair will
-            diagnose and fix your foundation, drainage, and crawl space issues.
-          </p>
+          <p class="hero-eyebrow"></p>
+          <h1 class="hero-heading"></h1>
+          <p class="hero-subtext"></p>
           <div class="btn-container">
-            <AppButton to="/free-estimate" variant="gold" raised>
-              Get a Free Estimate
-            </AppButton>
+            <AppButton to="/free-estimate" variant="gold" raised></AppButton>
             <AppButton
-              :href="firstServicePhone.tel"
+              v-if="phone"
+              :href="phone.tel"
               variant="outline-white"
               class="hero-phone-btn"
             >
@@ -58,20 +50,21 @@ const heroWorkCollage = "/images/hero_work_collage.webp";
                 class="hero-phone-btn__icon"
                 aria-hidden="true"
               />
-              <span>{{ firstServicePhone.display }}</span>
+              <span>{{ phone.display }}</span>
             </AppButton>
           </div>
 
           <div class="review-badges">
             <a
+              v-if="thumbtackProfileUrl"
               :href="thumbtackProfileUrl"
               target="_blank"
               rel="noopener noreferrer"
               class="review-badge"
-              :aria-label="`Edward Home Repair on Thumbtack, ${thumbtackReviewRating} star rating from ${thumbtackReviewCountLabel} reviews`"
+              aria-label=""
             >
               <svg
-                class="review-badge__logo review-badge__logo--thumbtack"
+                class="review-badge__logo review-badge__logo--mark"
                 viewBox="0 0 16 16"
                 fill="currentColor"
                 aria-hidden="true"
@@ -103,11 +96,12 @@ const heroWorkCollage = "/images/hero_work_collage.webp";
             </a>
 
             <a
+              v-if="yelpProfileUrl"
               :href="yelpProfileUrl"
               target="_blank"
               rel="noopener noreferrer"
               class="review-badge"
-              :aria-label="`Edward Home Repair on Yelp, ${yelpReviewRating} star rating from ${yelpReviewCountLabel} reviews`"
+              aria-label=""
             >
               <AppIcon
                 name="yelp"
@@ -134,11 +128,12 @@ const heroWorkCollage = "/images/hero_work_collage.webp";
             </a>
 
             <a
+              v-if="googleReviewUrl"
               :href="googleReviewUrl"
               target="_blank"
               rel="noopener noreferrer"
               class="review-badge"
-              :aria-label="`Edward Home Repair on Google, ${googleReviewRating} star rating from ${googleReviewCountLabel} reviews`"
+              aria-label=""
             >
               <svg
                 class="review-badge__logo"
@@ -188,7 +183,7 @@ const heroWorkCollage = "/images/hero_work_collage.webp";
           <img
             class="hero-collage__image"
             :src="heroWorkCollage"
-            alt="Finished crawl space encapsulation, foundation repair, sump pump, and basement waterproofing"
+            alt=""
             width="1376"
             height="768"
             loading="eager"
@@ -495,7 +490,7 @@ const heroWorkCollage = "/images/hero_work_collage.webp";
   flex-shrink: 0;
 }
 
-.review-badge__logo--thumbtack {
+.review-badge__logo--mark {
   color: #009fd9;
 }
 

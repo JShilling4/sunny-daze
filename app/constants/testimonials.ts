@@ -1,6 +1,6 @@
 export type ReviewService =
-  | "encapsulation"
-  | "waterproofing"
+  | "sealing"
+  | "moisture"
   | "drainage"
   | "structural"
   | "mold"
@@ -22,8 +22,8 @@ export const reviewServiceFilters: ReadonlyArray<{
   label: string;
 }> = [
   { id: "all", label: "" },
-  { id: "encapsulation", label: "" },
-  { id: "waterproofing", label: "" },
+  { id: "sealing", label: "" },
+  { id: "moisture", label: "" },
   { id: "drainage", label: "" },
   { id: "structural", label: "" },
   { id: "mold", label: "" },

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { companyName } from "~/constants/company";
 import {
   absoluteUrl,
   buildBreadcrumbSchema,
@@ -14,11 +13,10 @@ import { getServiceIllustration } from "~/constants/service-icons";
 import { siteServices } from "~/constants/services";
 
 const [locationList1, locationList2] = serviceAreaColumns();
-const serviceAreaPhoto = "/images/service-area-columbus-oh.webp";
+const serviceAreaPhoto = "/images/placeholder.webp";
 
-const pageTitle = `Service Area | ${companyName}`;
-const metaDescription =
-  "Edward Home Repair serves Columbus, Dublin, Westerville, Grove City, and other Central Ohio communities. See where we work or call if your city is not listed.";
+const pageTitle = "";
+const metaDescription = "";
 
 
 const pageUrl = absoluteUrl("/service-area");
@@ -76,20 +74,16 @@ const coveragePillars: CoveragePillar[] = siteServices.map((service) => {
 <template>
   <div class="service-area-page">
     <SubpageHero
-      heading="Service Area"
-      eyebrow="Central Ohio"
+      heading=""
+      eyebrow=""
       :breadcrumbs="breadcrumbItems"
     />
 
     <section class="sa-intro">
       <AppContainer>
         <div class="sa-intro-inner">
-          <h2 class="sa-intro-heading">Serving Central Ohio</h2>
-          <p class="sa-intro-text">
-            Edward Home Repair works on homes throughout Columbus and nearby
-            Central Ohio communities. {{ serviceAreaRadiusBlurb }} Each city
-            below links to a page for that area.
-          </p>
+          <h2 class="sa-intro-heading"></h2>
+          <p class="sa-intro-text">{{ serviceAreaRadiusBlurb }}</p>
         </div>
       </AppContainer>
     </section>
@@ -100,7 +94,7 @@ const coveragePillars: CoveragePillar[] = siteServices.map((service) => {
           <div class="sa-map-visual">
             <img
               :src="serviceAreaPhoto"
-              alt="Map of the Edward Home Repair service area around Columbus, Ohio, covering communities inside and near I-270 including Dublin, Westerville, Hilliard, Gahanna, Reynoldsburg, Pickerington, and Grove City."
+              alt=""
               class="sa-region-map"
               width="1254"
               height="1254"
@@ -108,11 +102,8 @@ const coveragePillars: CoveragePillar[] = siteServices.map((service) => {
             />
           </div>
           <div class="sa-map-content">
-            <h3 class="sa-map-title">Communities We Serve</h3>
-            <p class="sa-map-lead">
-              Select a city for basement waterproofing, foundation repair, and
-              local context.
-            </p>
+            <h3 class="sa-map-title"></h3>
+            <p class="sa-map-lead"></p>
             <div class="sa-city-grid">
               <ul class="sa-city-list">
                 <li v-for="location in locationList1" :key="location.slug">
@@ -145,11 +136,7 @@ const coveragePillars: CoveragePillar[] = siteServices.map((service) => {
                 </li>
               </ul>
             </div>
-            <p class="sa-map-note">
-              Don&rsquo;t see your town listed? Call us anyway.
-              {{ serviceAreaRadiusBlurb }} That includes nearby townships and
-              unincorporated addresses.
-            </p>
+            <p class="sa-map-note">{{ serviceAreaRadiusBlurb }}</p>
           </div>
         </div>
       </AppContainer>
@@ -157,12 +144,8 @@ const coveragePillars: CoveragePillar[] = siteServices.map((service) => {
 
     <section class="sa-pillars">
       <AppContainer>
-        <h2 class="sa-pillars-heading">What We Bring to Your Area</h2>
-        <p class="sa-pillars-sub">
-          Basement waterproofing, yard drainage solutions, foundation repair, crawl space
-          encapsulation, and moisture control are available across our service
-          region.
-        </p>
+        <h2 class="sa-pillars-heading"></h2>
+        <p class="sa-pillars-sub"></p>
         <div class="sa-pillar-cards">
           <article
             v-for="pillar in coveragePillars"
@@ -181,7 +164,7 @@ const coveragePillars: CoveragePillar[] = siteServices.map((service) => {
             <ul class="sa-pillar-links">
               <li v-for="link in pillar.links" :key="link.to">
                 <NuxtLink :to="link.to" class="sa-pillar-cta">
-                  Explore {{ link.label }}
+                  {{ link.label }}
                   <AppIcon
                     name="arrowRight"
                     class="sa-pillar-cta-arrow"
@@ -196,8 +179,8 @@ const coveragePillars: CoveragePillar[] = siteServices.map((service) => {
     </section>
 
     <PageCta
-      heading="Unsure If We Cover Your Address?"
-      subtext="Send your city or township and what you are seeing in the basement, crawl space, or foundation. We will tell you quickly whether we are the right crew and schedule a free inspection."
+      heading=""
+      subtext=""
       heading-id="service-area-cta-heading"
     />
   </div>
