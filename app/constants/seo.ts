@@ -1,4 +1,4 @@
-import { isSiteLive } from "~/utils/site-live";
+import { isSiteLive } from "../utils/site-live";
 
 export function allowSearchIndexing(
   siteLive: string | boolean | undefined,
