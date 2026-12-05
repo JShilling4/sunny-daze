@@ -13,16 +13,6 @@ import { companyName } from "~/constants/company";
             <RouterLink to="/privacy-policy" class="footer-legal-link">
               Privacy Policy
             </RouterLink>
-            <span class="footer-bottom-join" aria-hidden="true">|</span>
-            <a
-              class="footer-credit"
-              href="https://shillingdigital.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Website Design by
-              <span class="footer-credit__brand">Shilling Digital</span>
-            </a>
           </span>
         </p>
       </div>
@@ -32,8 +22,6 @@ import { companyName } from "~/constants/company";
 
 <style lang="scss" scoped>
 @use "~/styles/responsive" as r;
-
-$footer-credit-teal: color-mix(in srgb, var(--tertiary-bg-color) 5%, #0a7d9a);
 
 .footer-bottom {
   background-color: #fff;
@@ -100,39 +88,6 @@ $footer-credit-teal: color-mix(in srgb, var(--tertiary-bg-color) 5%, #0a7d9a);
       border-radius: 2px;
       text-decoration: underline;
       text-underline-offset: 0.15em;
-    }
-  }
-
-  a.footer-credit {
-    color: inherit;
-    text-decoration: none;
-    transition: color 0.2s ease;
-
-    .footer-credit__brand {
-      font-weight: 600;
-      color: $footer-credit-teal;
-      transition: color 0.2s ease;
-    }
-
-    &:hover .footer-credit__brand {
-      color: color-mix(
-        in srgb,
-        $footer-credit-teal 70%,
-        var(--primary-bg-color)
-      );
-      text-decoration: underline;
-      text-underline-offset: 0.15em;
-    }
-
-    &:focus-visible {
-      outline: 2px solid var(--brand-gold-ink);
-      outline-offset: 3px;
-      border-radius: 2px;
-
-      .footer-credit__brand {
-        text-decoration: underline;
-        text-underline-offset: 0.15em;
-      }
     }
   }
 }
