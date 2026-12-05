@@ -68,15 +68,18 @@ Font Awesome CSS and `autoAddCss` are configured in `app/plugins/fontawesome.ts`
 
 For a single screen or experiment, you can use `<NuxtIcon name="collection:icon" />` directly. With `icon.clientBundle.scan` enabled in `nuxt.config.ts`, **literal** `name="…"` values in components are often picked up automatically; still install `@iconify-json/<collection>` and list the collection under `icon.serverBundle.collections` as above. If a name is built at runtime (string interpolation), add it to **`iconifyClientBundleIcons`** so it is included in the client bundle.
 
-### Customization Steps
+## Production (Netlify)
 
-1. Add environment variables for Resend (contact form uses honeypot and server-side checks for spam)
-2. Fill in _redirect for netlify.app redirect
-3. Fill in app and compatibility date property values in nuxt.config.ts
-4. Add Branding (Fonts in /app/assets/fonts, Logos in /app/assets/images, OG image in /public/images)
-5. Customize design theme in /app/styles
-6. Customze app buttons in /app/components/AppButton.vue
-7. Add pages in /app/pages
-8. Add nav items relative to pages in /app/components/MainHeader/navItems.ts
-9. Fill in Google Tag Manager variables (app.html, app.vue)
-10. When the site is ready to launch, set `NUXT_PUBLIC_SITE_LIVE=true` in Netlify production environment variables (see `netlify.toml`). Until then the site ships with `noindex` and blocks crawlers in `robots.txt`.
+1. Connect the repo. Build command is `pnpm run build`. Node 22.
+2. Leave these environment variables empty until the client provides them: `NUXT_RESEND_API_KEY`, `NUXT_CONTACT_EMAIL`, `NUXT_CONTACT_EMAIL_2`, `NUXT_FROM_EMAIL`.
+3. `NUXT_PUBLIC_SITE_LIVE` is `false` in `netlify.toml`, so the review deploy sends `noindex, nofollow`, an `X-Robots-Tag` header, and `robots.txt` of `Disallow: /`.
+4. `public/_redirects` has no domain. Add the client redirect when the production domain is known.
+
+## New client checklist
+
+1. Fill `app/constants/company.ts` (name, site URL, phones, address, email, review URLs).
+2. Replace the sample service in `app/constants/services.ts` and `app/pages/services/sample-service.vue`. Copy that page for each additional service.
+3. Replace the sample city in `app/constants/service-areas.ts` and `app/pages/service-area/sample-city.vue`. Copy that page for each additional city. `serviceAreaGeoPath` returns `/service-area/${slug}` with no state suffix.
+4. Replace `public/images/placeholder.webp` and point image slots at the client images.
+5. Set the Netlify environment variables from `.env.example`.
+6. When the client site should be indexed, change `NUXT_PUBLIC_SITE_LIVE` in `netlify.toml` from `false` to `true` and rebuild. Add `public/sitemap.xml` at that time. The shell does not ship a sitemap.
