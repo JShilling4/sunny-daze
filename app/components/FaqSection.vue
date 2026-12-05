@@ -41,12 +41,7 @@ const { openFirst = false } = defineProps<{
         </details>
       </div>
 
-      <p class="faq-section__more">
-        Have a question we did not cover?
-        <NuxtLink to="/contact">Contact us</NuxtLink>
-        or browse our
-        <NuxtLink to="/faqs">full FAQ page</NuxtLink>.
-      </p>
+      <p class="faq-section__more"></p>
     </AppContainer>
   </section>
 </template>
