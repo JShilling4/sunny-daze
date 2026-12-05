@@ -134,13 +134,17 @@ async function onSubmit() {
       statusCode?: number;
       data?: { statusMessage?: string };
     };
-    if (fetchError.statusCode === 429) {
+    const serverMessage = fetchError.data?.statusMessage?.trim() ?? "";
+    if (serverMessage) {
+      submitError.value = serverMessage;
+    } else if (fetchError.statusCode === 429) {
       submitError.value =
-        fetchError.data?.statusMessage ??
         "Too many messages sent recently. Please wait and try again.";
-    } else {
+    } else if (phone) {
       submitError.value =
         "Something went wrong. Please try again or call us.";
+    } else {
+      submitError.value = "Something went wrong. Please try again.";
     }
     submitting.value = false;
   }

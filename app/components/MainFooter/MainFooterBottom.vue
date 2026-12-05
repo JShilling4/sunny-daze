@@ -7,7 +7,7 @@ import { companyName } from "~/constants/company";
     <AppContainer>
       <div class="footer-bottom-inner">
         <p class="copyright">
-          &copy; {{ new Date().getFullYear() }} {{ companyName }}.
+          &copy; {{ new Date().getFullYear() }}{{ companyName ? ` ${companyName}.` : "" }}
           <span class="footer-bottom-tail">
             <span class="footer-bottom-join" aria-hidden="true">|</span>
             <RouterLink to="/privacy-policy" class="footer-legal-link">

@@ -1,6 +1,5 @@
 import type { Nitro, NitroConfig } from "nitropack";
 import { iconifyClientBundleIcons } from "./app/constants/iconify-client-bundle";
-import { gtmIds } from "./app/constants/analytics";
 import { companyName, companySiteUrl } from "./app/constants/company";
 import { allowSearchIndexing, robotsDirective } from "./app/constants/seo";
 
@@ -136,8 +135,6 @@ export default defineNuxtConfig({
           content: ogImageUrl,
         },
         { property: "og:image:type", content: "image/webp" },
-        { property: "og:image:width", content: "1536" },
-        { property: "og:image:height", content: "1024" },
         {
           property: "og:image:alt",
           content: ogImageAlt,
@@ -145,17 +142,6 @@ export default defineNuxtConfig({
         { name: "theme-color", content: "#141414" },
         { name: "apple-mobile-web-app-title", content: companyName },
       ],
-      script: [
-        ...gtmIds.map((id) => ({
-          key: `gtm-${id}`,
-          type: "text/javascript",
-          tagPriority: "high" as const,
-        })),
-      ],
-      noscript: gtmIds.map((id) => ({
-        key: `gtm-noscript-${id}`,
-        tagPosition: "bodyOpen" as const,
-      })),
       link: [
         { rel: "icon", href: "/favicon.ico", sizes: "any" },
         { rel: "manifest", href: "/site.webmanifest" },

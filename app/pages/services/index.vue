@@ -81,10 +81,14 @@ useHead({
       type: "application/ld+json",
       innerHTML: jsonLdScript(serviceListSchema),
     },
-    {
-      type: "application/ld+json",
-      innerHTML: jsonLdScript(faqSchema),
-    },
+    ...(serviceFaqs.length > 0
+      ? [
+          {
+            type: "application/ld+json",
+            innerHTML: jsonLdScript(faqSchema),
+          },
+        ]
+      : []),
   ],
 });
 </script>

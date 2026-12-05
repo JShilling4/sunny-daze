@@ -40,8 +40,6 @@ const { openFirst = false } = defineProps<{
           <p class="faq-section__answer">{{ faq.answer }}</p>
         </details>
       </div>
-
-      <p class="faq-section__more"></p>
     </AppContainer>
   </section>
 </template>
@@ -111,24 +109,5 @@ const { openFirst = false } = defineProps<{
   font-size: 0.95rem;
   line-height: 1.7;
   color: #333;
-}
-
-.faq-section__more {
-  text-align: center;
-  margin: 2rem 0 0;
-  line-height: 1.8;
-  font-size: 0.95rem;
-  color: #333;
-
-  a {
-    color: var(--brand-gold-ink);
-    font-weight: 600;
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-
-    &:hover {
-      color: var(--secondary-bg-color);
-    }
-  }
 }
 </style>

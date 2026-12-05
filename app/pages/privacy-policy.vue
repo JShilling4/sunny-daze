@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import {
+  companyAddress,
   companyAddressSingleLine,
   companyEmail,
   companyName,
@@ -9,6 +10,12 @@ import {
 import { absoluteUrl } from "~/utils/structured-data";
 
 const phone = firstServicePhone();
+const hasCompanyAddress = [
+  companyAddress.streetLine1,
+  companyAddress.city,
+  companyAddress.state,
+  companyAddress.postalCode,
+].some((part) => part !== "");
 
 const pagePath = "/privacy-policy";
 const pageUrl = absoluteUrl(pagePath);
@@ -40,7 +47,7 @@ useHead({
         <article class="privacy-content">
           <p class="privacy-content__updated"></p>
 
-          <p>
+          <p v-if="companySiteUrl">
             <a :href="companySiteUrl">{{ companySiteUrl.replace("https://", "") }}</a>
           </p>
 
@@ -96,7 +103,7 @@ useHead({
             <li>
               <strong>{{ companyName }}</strong>
             </li>
-            <li>{{ companyAddressSingleLine }}</li>
+            <li v-if="hasCompanyAddress">{{ companyAddressSingleLine }}</li>
             <li v-if="phone">
               Phone:
               <a :href="phone.tel">{{ phone.display }}</a>

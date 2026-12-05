@@ -91,7 +91,6 @@ export function buildBusinessSchema() {
       yelpProfileUrl,
       googleReviewUrl,
     ].filter((url) => url !== ""),
-    priceRange: "$$",
   };
 }
 
@@ -121,6 +120,9 @@ export function buildServiceAreaPageSchema(params: {
   description: string;
 }) {
   const pageUrl = absoluteUrl(params.pagePath);
+  const countyName = params.county.trim()
+    ? `${params.county.trim()} County`
+    : "";
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -134,7 +136,7 @@ export function buildServiceAreaPageSchema(params: {
       name: params.cityName,
       containedInPlace: {
         "@type": "AdministrativeArea",
-        name: `${params.county} County`,
+        name: countyName,
         containedInPlace: {
           "@type": "State",
           name: companyAddress.state,

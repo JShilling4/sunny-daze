@@ -83,3 +83,4 @@ For a single screen or experiment, you can use `<NuxtIcon name="collection:icon"
 4. Replace `public/images/placeholder.webp` and point image slots at the client images.
 5. Set the Netlify environment variables from `.env.example`.
 6. When the client site should be indexed, change `NUXT_PUBLIC_SITE_LIVE` in `netlify.toml` from `false` to `true` and rebuild. Add `public/sitemap.xml` at that time. The shell does not ship a sitemap.
+7. Setting a Google Tag Manager id in `app/constants/analytics.ts` also requires adding the loader snippet in `nuxt.config.ts`. Blank ids stay unloaded.
