@@ -60,7 +60,7 @@ const footerLinks = [
           <a :href="`mailto:${companyEmail}`">{{ companyEmail }}</a>
           <ul class="footer-hours">
             <li v-for="row in companyHours" :key="row.days">
-              {{ row.days }}: {{ row.hours }}. Last tan {{ row.lastTan }}.
+              {{ row.days }}: {{ row.hours }} Last tan {{ row.lastTan }}
             </li>
           </ul>
           <a
