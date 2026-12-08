@@ -1,5 +1,11 @@
 <script setup lang="ts">
-import { companyName } from "~/constants/company";
+import {
+  companyName,
+  firstServicePhone,
+  servicePhoneHref,
+} from "~/constants/company";
+
+const phone = firstServicePhone();
 
 const showMenu = ref(true);
 const windowWidth = ref(0);
@@ -73,12 +79,21 @@ function closeMenu(): void {
         <RouterLink class="brand" to="/">
           <img
             class="brand__logo"
-            src="/images/placeholder.webp"
+            src="/images/sunny-daze-logo-new.png"
             :alt="companyName"
-            width="698"
-            height="382"
+            width="2172"
+            height="724"
           />
         </RouterLink>
+        <a
+          v-if="phone"
+          class="header-phone"
+          :href="servicePhoneHref(phone)"
+          :aria-label="`Call ${phone.display}`"
+        >
+          <AppIcon name="phone" aria-hidden="true" />
+          <span class="header-phone__number">{{ phone.display }}</span>
+        </a>
         <button
           class="menu-toggle"
           :class="{ 'menu-toggle--open': showMenu }"
@@ -104,6 +119,9 @@ function closeMenu(): void {
         />
         <nav id="main-nav" class="nav" :class="{ open: showMenu }">
           <MainHeaderNav />
+          <AppButton class="header-free" to="/free-tan" variant="gold">
+            Free tan
+          </AppButton>
         </nav>
       </div>
     </AppContainer>
@@ -114,9 +132,39 @@ function closeMenu(): void {
 @use "~/styles/responsive" as r;
 
 .header {
-  background-color: #000;
+  background-color: #0a2040;
   position: relative;
   z-index: 1002;
+}
+
+.header-phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #fff;
+  text-decoration: none;
+  position: relative;
+  z-index: 1003;
+  margin-left: auto;
+
+  @include r.up(xl) {
+    margin-left: 1rem;
+    order: 3;
+  }
+}
+
+.header-phone__number {
+  @include r.down(xl) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
 }
 
 .header-bar {
@@ -251,13 +299,21 @@ function closeMenu(): void {
 .nav {
   display: flex;
   align-items: center;
+  gap: 0.75rem;
+
+  @include r.up(xl) {
+    order: 2;
+    flex: 1;
+    justify-content: flex-end;
+  }
 
   @include r.down(xl) {
     position: fixed;
     top: 0;
     right: 0;
     bottom: 0;
-    align-items: flex-start;
+    flex-direction: column;
+    align-items: stretch;
     width: min(20rem, 88vw);
     max-width: 100%;
     height: 100vh;
