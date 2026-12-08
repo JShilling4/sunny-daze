@@ -1,22 +1,19 @@
 <script setup lang="ts">
-import { companySiteUrl } from "~/constants/company";
-
-const homeUrl = companySiteUrl;
-const homeTitle = "";
-const homeDescription = "";
+const title = "Sunny Daze Tanning | Portage, Indiana";
+const description =
+  "Sunny Daze is a tanning salon in Portage, Indiana, with lay-down and stand-up beds, VersaSpa spray tanning, and red light therapy.";
 
 useHead({
-  title: homeTitle,
+  title,
   meta: [
-    { name: "description", content: homeDescription },
-    { property: "og:title", content: homeTitle },
-    { property: "og:description", content: homeDescription },
-    { property: "og:url", content: homeUrl },
+    { name: "description", content: description },
+    { property: "og:title", content: title },
+    { property: "og:description", content: description },
     { property: "og:type", content: "website" },
-    { name: "twitter:title", content: homeTitle },
-    { name: "twitter:description", content: homeDescription },
+    { name: "twitter:title", content: title },
+    { name: "twitter:description", content: description },
   ],
-  link: [{ rel: "canonical", href: homeUrl }],
+  link: [{ rel: "canonical", href: "/" }],
 });
 </script>
 
@@ -24,10 +21,7 @@ useHead({
   <main class="home-page">
     <HomeHero />
     <HomeServicesSection />
-    <HomeBenefitsSection />
-    <HomeProcessSection />
-    <HomeServiceAreaSection />
-    <HomeReviewsSection />
+    <HomeVisitSection />
     <HomeClosingCta />
   </main>
 </template>
