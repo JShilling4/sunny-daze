@@ -139,7 +139,7 @@ export default defineNuxtConfig({
           property: "og:image:alt",
           content: ogImageAlt,
         },
-        { name: "theme-color", content: "#141414" },
+        { name: "theme-color", content: "#0A2040" },
         { name: "apple-mobile-web-app-title", content: companyName },
       ],
       link: [
