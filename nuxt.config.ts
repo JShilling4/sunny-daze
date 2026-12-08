@@ -165,13 +165,6 @@ export default defineNuxtConfig({
   compatibilityDate: "2026-06-03",
   devtools: { enabled: true },
   routeRules: {
-    "/thank-you": {
-      prerender: false,
-      headers: {
-        "X-Robots-Tag": "noindex, nofollow",
-        "Cache-Control": "private, no-store",
-      },
-    },
     ...(allowSearchIndexing(process.env.NUXT_PUBLIC_SITE_LIVE)
       ? {}
       : {
