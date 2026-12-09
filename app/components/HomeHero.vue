@@ -36,25 +36,34 @@ onMounted(() => {
       <div class="home-hero__scrim"></div>
     </div>
     <AppContainer>
-      <div class="home-hero__copy">
-        <p class="home-hero__eyebrow">Portage, Indiana</p>
-        <h1 id="home-hero-heading">A Portage salon for every kind of tan</h1>
-        <p>
-          Sunny Daze has lay-down and stand-up beds at several levels, a
-          VersaSpa spray tan, and red light therapy. Stop in on Central
-          Avenue, or call and we’ll help you pick a place to start.
-        </p>
-        <div class="home-hero__actions">
-          <AppButton
-            v-if="phone"
-            :href="servicePhoneHref(phone)"
-            variant="tertiary"
-            raised
-          >
-            Call {{ phone.display }}
-          </AppButton>
-          <AppButton to="/free-tan" variant="gold" raised>Free tan</AppButton>
+      <div class="home-hero__content">
+        <div class="home-hero__copy">
+          <p class="home-hero__eyebrow">Portage, Indiana</p>
+          <h1 id="home-hero-heading">A Portage salon for every kind of tan</h1>
+          <p>
+            Sunny Daze has lay-down and stand-up beds at several levels, a
+            VersaSpa spray tan, and red light therapy. Stop in on Central
+            Avenue, or call and we’ll help you pick a place to start.
+          </p>
+          <div class="home-hero__actions">
+            <AppButton
+              v-if="phone"
+              :href="servicePhoneHref(phone)"
+              variant="tertiary"
+              raised
+            >
+              Call {{ phone.display }}
+            </AppButton>
+            <AppButton to="/free-tan" variant="gold" raised>Free tan</AppButton>
+          </div>
         </div>
+        <img
+          class="home-hero__promo"
+          src="/images/home-promo.png"
+          alt="We all dream of Sunny Daze"
+          width="800"
+          height="800"
+        />
       </div>
     </AppContainer>
   </section>
@@ -66,7 +75,7 @@ onMounted(() => {
 .home-hero {
   position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   min-height: 100svh;
   color: #fff;
 }
@@ -91,11 +100,35 @@ onMounted(() => {
   background: rgba(10, 32, 64, 0.55);
 }
 
-.home-hero__copy {
+.home-hero__content {
   position: relative;
   z-index: 1;
+  display: grid;
+  gap: 2rem;
+  align-items: center;
   padding: 4rem 0;
+  width: 100%;
+
+  @include r.up(lg) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 3rem;
+  }
+}
+
+.home-hero__copy {
   max-width: 40rem;
+}
+
+.home-hero__promo {
+  display: block;
+  width: min(100%, 22rem);
+  height: auto;
+  justify-self: center;
+
+  @include r.up(lg) {
+    width: min(100%, 28rem);
+    justify-self: end;
+  }
 }
 
 .home-hero__eyebrow {
