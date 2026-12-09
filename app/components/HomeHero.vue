@@ -57,13 +57,15 @@ onMounted(() => {
             <AppButton to="/free-tan" variant="gold" raised>Free tan</AppButton>
           </div>
         </div>
-        <img
-          class="home-hero__promo"
-          src="/images/home-promo.png"
-          alt="We all dream of Sunny Daze"
-          width="800"
-          height="800"
-        />
+        <figure class="home-hero__promo">
+          <img
+            class="home-hero__promo-photo"
+            src="/images/hero-promo.jpg"
+            alt=""
+            width="534"
+            height="569"
+          />
+        </figure>
       </div>
     </AppContainer>
   </section>
@@ -120,15 +122,31 @@ onMounted(() => {
 }
 
 .home-hero__promo {
-  display: block;
+  margin: 0;
   width: min(100%, 22rem);
-  height: auto;
+  aspect-ratio: 165 / 176;
   justify-self: center;
 
   @include r.up(lg) {
     width: min(100%, 28rem);
     justify-self: end;
   }
+}
+
+.home-hero__promo-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  -webkit-mask-image: url("/images/hero-promo-mask.svg");
+  mask-image: url("/images/hero-promo-mask.svg");
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
 }
 
 .home-hero__eyebrow {
