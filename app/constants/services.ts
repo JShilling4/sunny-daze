@@ -1,59 +1,42 @@
-import type { AppIconName } from "~/constants/icons";
-
 export interface SiteService {
   name: string;
   slug: string;
   path: string;
-  icon: AppIconName;
   summary: string;
-  symptom: string;
-  detail: string;
+  image: string;
+  imageAlt: string;
 }
 
 export const siteServices: readonly SiteService[] = [
   {
-    name: "",
-    slug: "sample-service",
-    path: "/services/sample-service",
-    icon: "house",
-    summary: "",
-    symptom: "",
-    detail: "",
+    name: "Tanning beds",
+    slug: "tanning",
+    path: "/services/tanning",
+    summary:
+      "Sunny Daze has several levels of lay-down and stand-up beds. A tanning specialist can walk you through the equipment and help you start a plan.",
+    image: "/images/service-tanning.jpg",
+    imageAlt: "Turquoise ocean under a bright sky with white clouds",
   },
-] as const;
-
-type ServiceSlug = (typeof siteServices)[number]["slug"];
-
-export const homeServiceGroups: readonly {
-  id: string;
-  label: string;
-  slugs: readonly ServiceSlug[];
-}[] = [
   {
-    id: "sample",
-    label: "",
-    slugs: ["sample-service"],
+    name: "Sunless tanning",
+    slug: "sunless-tanning",
+    path: "/services/sunless-tanning",
+    summary:
+      "The VersaSpa spray tan takes a few minutes and skips the UV. You can go light or deeper, including a clear solution that will not stain your clothes.",
+    image: "/images/service-sunless.jpg",
+    imageAlt: "Blue sky with scattered white clouds",
+  },
+  {
+    name: "Red light therapy",
+    slug: "red-light-therapy",
+    path: "/services/red-light-therapy",
+    summary:
+      "Red light sessions use red and near-infrared light, with no UV. It sits alongside the tanning menu for people who want time on their skin without a bed.",
+    image: "/images/service-red-light.jpg",
+    imageAlt: "Clear turquoise water along a rocky shore under a pale sky",
   },
 ];
 
 export function getSiteService(slug: string): SiteService | undefined {
   return siteServices.find((service) => service.slug === slug);
-}
-
-export function homeServicesByGroup(): {
-  id: string;
-  label: string;
-  services: SiteService[];
-}[] {
-  return homeServiceGroups.map((group) => ({
-    id: group.id,
-    label: group.label,
-    services: group.slugs.map((slug) => {
-      const service = getSiteService(slug);
-      if (!service) {
-        throw new Error(`Unknown service slug: ${slug}`);
-      }
-      return service;
-    }),
-  }));
 }

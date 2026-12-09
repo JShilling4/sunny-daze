@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "short_name": "",
+  "name": "Sunny Daze Tanning",
+  "short_name": "Sunny Daze Tanning",
   "icons": [
     {
       "src": "/favicon.ico",
@@ -8,7 +8,7 @@
       "type": "image/x-icon"
     }
   ],
-  "theme_color": "#141414",
-  "background_color": "#141414",
+  "theme_color": "#0A2040",
+  "background_color": "#0A2040",
   "display": "standalone"
 }

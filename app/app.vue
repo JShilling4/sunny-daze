@@ -26,7 +26,7 @@ useHead({
 @use "~/styles/responsive" as r;
 
 .app {
-  background-color: #fff;
+  background-color: var(--base-light-bg-color);
 }
 
 .page-wrapper {

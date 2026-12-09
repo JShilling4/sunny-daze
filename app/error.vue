@@ -1,6 +1,10 @@
 <script setup lang="ts">
 import type { NuxtError } from "#app";
-import { companyName, firstServicePhone } from "~/constants/company";
+import {
+  companyName,
+  firstServicePhone,
+  servicePhoneHref,
+} from "~/constants/company";
 import type { BreadcrumbItem } from "~/utils/structured-data";
 
 const props = defineProps({
@@ -22,9 +26,11 @@ const requestedPath = computed(() => {
   return path.length > 180 ? `${path.slice(0, 177)}…` : path;
 });
 
-const heading = computed(() => "");
+const heading = computed(() => (isNotFound.value ? "Page not found" : ""));
 
-const lead = computed(() => "");
+const lead = computed(() =>
+  isNotFound.value ? "That page is not on this site." : "",
+);
 
 const breadcrumbItems = computed<BreadcrumbItem[]>(() => [
   { label: "Home", to: "/" },
@@ -36,10 +42,10 @@ const pageTitle = computed(() => `${heading.value} | ${companyName}`);
 const metaDescription = computed(() => "");
 
 const helpfulLinks = [
+  { label: "Home", to: "/" },
   { label: "Services", to: "/services" },
-  { label: "Service area", to: "/service-area" },
+  { label: "Location", to: "/location" },
   { label: "Contact", to: "/contact" },
-  { label: "FAQs", to: "/faqs" },
 ] as const;
 
 useHead(() => ({
@@ -118,7 +124,7 @@ function reloadPage() {
       <section class="missing" aria-labelledby="missing-heading">
         <AppContainer>
           <div class="panel">
-            <h2 id="missing-heading" class="title"></h2>
+            <h2 id="missing-heading" class="title">{{ heading }}</h2>
             <p class="lead">{{ lead }}</p>
             <p v-if="isNotFound && requestedPath" class="path">
               <span class="path__value">{{ requestedPath }}</span>
@@ -133,7 +139,7 @@ function reloadPage() {
               ></AppButton>
               <AppButton
                 v-if="phone"
-                :href="phone.tel"
+                :href="servicePhoneHref(phone)"
                 variant="outline-secondary"
               >
                 <AppIcon name="phone" aria-hidden="true" />

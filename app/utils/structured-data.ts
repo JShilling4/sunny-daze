@@ -1,30 +1,28 @@
 import {
-  companySiteUrl,
-  companyName,
-  companyEmail,
   companyAddress,
   companyDescription,
+  companyEmail,
+  companyName,
+  companyOpeningHours,
+  companySiteUrl,
+  googleReviewUrl,
   servicePhones,
   socialMedia,
   thumbtackProfileUrl,
   yelpProfileUrl,
-  googleReviewUrl,
 } from "~/constants/company";
-import { serviceAreas } from "~/constants/service-areas";
 import { siteServices } from "~/constants/services";
 
 export const businessId = `${companySiteUrl}/#business`;
 
-function areaServedPlaces() {
-  return serviceAreas.map((city) => ({
-    "@type": "City" as const,
-    name: city.name,
-    containedInPlace: {
-      "@type": "State" as const,
-      name: companyAddress.state,
-    },
-  }));
-}
+const portage = {
+  "@type": "City" as const,
+  name: "Portage",
+  containedInPlace: {
+    "@type": "State" as const,
+    name: companyAddress.state,
+  },
+};
 
 export function absoluteUrl(path: string): string {
   return `${companySiteUrl}${path.startsWith("/") ? path : `/${path}`}`;
@@ -50,18 +48,16 @@ export function buildBreadcrumbSchema(items: BreadcrumbItem[]) {
 
 export function buildBusinessSchema() {
   const primaryPhone = servicePhones[0];
+  const logoUrl = `${companySiteUrl}/images/sunny-daze-logo-new.png`;
   return {
     "@context": "https://schema.org",
-    "@type": "HomeAndConstructionBusiness",
+    "@type": "BeautySalon",
     "@id": businessId,
     name: companyName,
     description: companyDescription,
     url: companySiteUrl,
-    image: `${companySiteUrl}/images/placeholder.webp`,
-    logo: {
-      "@type": "ImageObject",
-      url: `${companySiteUrl}/images/placeholder.webp`,
-    },
+    image: logoUrl,
+    logo: { "@type": "ImageObject", url: logoUrl },
     telephone: primaryPhone?.tel.replace("tel:", "") ?? "",
     ...(companyEmail ? { email: companyEmail } : {}),
     address: {
@@ -72,10 +68,16 @@ export function buildBusinessSchema() {
       postalCode: companyAddress.postalCode,
       addressCountry: "US",
     },
-    areaServed: areaServedPlaces(),
+    areaServed: portage,
+    openingHoursSpecification: companyOpeningHours.map((row) => ({
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: row.dayOfWeek.map((day) => `https://schema.org/${day}`),
+      opens: row.opens,
+      closes: row.closes,
+    })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
-      name: "",
+      name: "Services",
       itemListElement: siteServices.map((service) => ({
         "@type": "Offer",
         itemOffered: {
@@ -86,7 +88,7 @@ export function buildBusinessSchema() {
       })),
     },
     sameAs: [
-      ...socialMedia.map((s) => s.url),
+      ...socialMedia.map((entry) => entry.url),
       thumbtackProfileUrl,
       yelpProfileUrl,
       googleReviewUrl,
@@ -105,44 +107,10 @@ export function buildServiceSchema(path: string, description: string) {
     "@type": "Service",
     name: service.name,
     serviceType: service.name,
-    description,
+    description: description || service.summary,
     url: absoluteUrl(path),
     provider: { "@id": businessId },
-    areaServed: areaServedPlaces(),
-  };
-}
-
-export function buildServiceAreaPageSchema(params: {
-  cityName: string;
-  county: string;
-  pagePath: string;
-  pageTitle: string;
-  description: string;
-}) {
-  const pageUrl = absoluteUrl(params.pagePath);
-  const countyName = params.county.trim()
-    ? `${params.county.trim()} County`
-    : "";
-  return {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "@id": `${pageUrl}#webpage`,
-    url: pageUrl,
-    name: params.pageTitle,
-    description: params.description,
-    about: { "@id": businessId },
-    contentLocation: {
-      "@type": "City",
-      name: params.cityName,
-      containedInPlace: {
-        "@type": "AdministrativeArea",
-        name: countyName,
-        containedInPlace: {
-          "@type": "State",
-          name: companyAddress.state,
-        },
-      },
-    },
+    areaServed: portage,
   };
 }
 

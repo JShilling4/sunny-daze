@@ -75,12 +75,8 @@ For a single screen or experiment, you can use `<NuxtIcon name="collection:icon"
 3. `NUXT_PUBLIC_SITE_LIVE` is `false` in `netlify.toml`, so the review deploy sends `noindex, nofollow`, an `X-Robots-Tag` header, and `robots.txt` of `Disallow: /`.
 4. `public/_redirects` has no domain. Add the client redirect when the production domain is known.
 
-## New client checklist
+## Sunny Daze scaffold
 
-1. Fill `app/constants/company.ts` (name, site URL, phones, address, email, review URLs).
-2. Replace the sample service in `app/constants/services.ts` and `app/pages/services/sample-service.vue`. Copy that page for each additional service.
-3. Replace the sample city in `app/constants/service-areas.ts` and `app/pages/service-area/sample-city.vue`. Copy that page for each additional city. `serviceAreaGeoPath` returns `/service-area/${slug}` with no state suffix.
-4. Replace `public/images/placeholder.webp` and point image slots at the client images.
-5. Set the Netlify environment variables from `.env.example`.
-6. When the client site should be indexed, change `NUXT_PUBLIC_SITE_LIVE` in `netlify.toml` from `false` to `true` and rebuild. Add `public/sitemap.xml` at that time. The shell does not ship a sitemap.
-7. Setting a Google Tag Manager id in `app/constants/analytics.ts` also requires adding the loader snippet in `nuxt.config.ts`. Blank ids stay unloaded.
+This repo is the Sunny Daze Tanning review scaffold. The home page is the only designed page. Services, About, Location, Free tan, Contact, and Privacy render the header and footer only.
+
+Search indexing stays off while `NUXT_PUBLIC_SITE_LIVE` is not `true`. Change that value in `netlify.toml` only for a real launch, then rebuild.

@@ -1,12 +1,9 @@
 <script setup lang="ts">
 import type { AppIconName } from "~/constants/icons";
-import { getServiceIllustration } from "~/constants/service-icons";
 
 const {
   variant = "service",
   linkLabel = "Learn More",
-  useIllustration = false,
-  to,
 } = defineProps<{
   icon?: AppIconName | null;
   title: string;
@@ -14,15 +11,7 @@ const {
   to: string;
   variant?: "service" | "related";
   linkLabel?: string;
-  useIllustration?: boolean;
 }>();
-
-const illustrationSrc = computed(() => {
-  if (!useIllustration || variant !== "service") {
-    return undefined;
-  }
-  return getServiceIllustration(to);
-});
 </script>
 
 <template>
@@ -32,23 +21,10 @@ const illustrationSrc = computed(() => {
       class="icon-link-card"
       :class="`icon-link-card--${variant}`"
     >
-      <div v-if="illustrationSrc" class="icon-link-card__header">
-        <img
-          class="icon-link-card__illustration"
-          :src="illustrationSrc"
-          :alt="`${title} service illustration`"
-          loading="lazy"
-          width="80"
-          height="80"
-        />
-        <h3 class="icon-link-card__title">{{ title }}</h3>
+      <div v-if="icon" class="icon-link-card__icon" aria-hidden="true">
+        <AppIcon :name="icon" />
       </div>
-      <template v-else>
-        <div v-if="icon" class="icon-link-card__icon" aria-hidden="true">
-          <AppIcon :name="icon" />
-        </div>
-        <h3 class="icon-link-card__title">{{ title }}</h3>
-      </template>
+      <h3 class="icon-link-card__title">{{ title }}</h3>
       <p class="icon-link-card__desc">{{ desc }}</p>
       <span class="icon-link-card__link">
         {{ linkLabel }}

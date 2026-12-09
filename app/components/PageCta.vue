@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { firstServicePhone } from "~/constants/company";
+import { firstServicePhone, servicePhoneHref } from "~/constants/company";
 
 const {
   heading,
   subtext,
   buttonText = "",
-  buttonTo = "/free-estimate",
+  buttonTo = "/contact",
 } = defineProps<{
   heading: string;
   subtext: string;
@@ -32,7 +32,7 @@ const phone = firstServicePhone();
           </AppButton>
           <AppButton
             v-if="phone"
-            :href="phone.tel"
+            :href="servicePhoneHref(phone)"
             variant="outline-white"
           >
             <AppIcon name="phone" aria-hidden="true" />

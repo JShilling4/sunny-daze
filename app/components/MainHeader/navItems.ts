@@ -13,15 +13,6 @@ export const navItems: NavItem[] = [
       to: service.path,
     })),
   },
-  {
-    kind: "dropdown",
-    id: "about",
-    label: "About",
-    to: "/about",
-    children: [
-      { label: "Service Area", to: "/service-area" },
-      { label: "FAQs", to: "/faqs" },
-    ],
-  },
-  { kind: "link", label: "Contact", to: "/contact" },
+  { kind: "link", label: "About", to: "/about" },
+  { kind: "link", label: "Location", to: "/location" },
 ];
